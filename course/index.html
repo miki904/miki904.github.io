@@ -247,6 +247,33 @@ nav {
 }
 .btn-secondary:hover { border-color: var(--yellow); color: var(--yellow); }
 
+
+/* ── TESTIMONIALS ── */
+.testi-section { background: var(--bg); }
+.testi-top { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; margin-bottom: 20px; }
+.testi-stack { display: grid; grid-template-rows: 1fr 1fr; gap: 20px; min-width: 0; }
+.testi-featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 20px; }
+.testi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.testi-card { margin: 0; background: var(--bg2); border: 1px solid var(--border); border-top: 4px solid var(--yellow); padding: 28px 26px 24px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.testi-quote { position: relative; margin: 0; font-size: 1rem; line-height: 1.85; color: var(--fg2); font-weight: 400; }
+.testi-quote p { margin: 0 0 12px; }
+.testi-quote p:last-child { margin-bottom: 0; }
+.testi-card.featured .testi-quote { font-size: 1.05rem; }
+.testi-quote::before { content: "\201D"; display: block; font-size: 3.2rem; line-height: 0.6; color: var(--yellow); font-weight: 800; margin-bottom: 10px; font-family: Georgia, serif; }
+.testi-who { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); }
+.testi-name { font-weight: 700; color: var(--fg); font-size: 1rem; }
+.testi-role { color: var(--fg3); font-size: 0.9rem; margin-top: 2px; }
+@media (max-width: 1000px) {
+  .testi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .testi-top, .testi-featured, .testi-grid { grid-template-columns: 1fr; }
+  .testi-stack { grid-template-rows: auto; }
+}
+@media (max-width: 600px) {
+  .testi-card { padding: 22px 18px 20px; }
+}
+
 /* ── SECTIONS ── */
 section { padding: 80px 40px; }
 .container { max-width: 960px; margin: 0 auto; }
@@ -789,6 +816,7 @@ section { padding: 80px 40px; }
     <li><a href="#about">על הקורס</a></li>
     <li><a href="#syllabus">סילבוס</a></li>
     <li><a href="#lecturer">המרצה</a></li>
+    <li><a href="#testimonials">ממליצים</a></li>
     <li><a href="#register" class="nav-cta">הרשמה</a></li>
   </ul>
 </nav>
@@ -1062,7 +1090,7 @@ section { padding: 80px 40px; }
         <div class="lecturer-title">שמאי מקרקעין וכלכלן</div>
         <div class="creds-bar">
           <div class="cred">
-            <div class="num">35+</div>
+            <div class="num">33+</div>
             <div class="label">שנות ניסיון</div>
           </div>
           <div class="cred">
@@ -1074,7 +1102,7 @@ section { padding: 80px 40px; }
             <div class="label">דוחות אפס</div>
           </div>
         </div>
-        <p class="lecturer-bio">שמאי מקרקעין וכלכלן בעל ניסיון של כ־35 שנים בתחומי המקרקעין, הבנייה והמימון. במשך השנים ליווה יזמים, חברות בנייה, בעלי קרקע, גופים מממנים והמערכת הבנקאית במאות פרויקטים מסוגים שונים ובהיקפים משמעותיים. במהלך הקריירה המקצועית הכין למעלה מ־1,000 חוות דעת כלכליות ושמאיות, לרבות מאות דוחות אפס, בדיקות כדאיות כלכלית ושומות עבור המערכת הבנקאית.</p>
+        <p class="lecturer-bio">שמאי מקרקעין וכלכלן בעל ניסיון של כ־33 שנים בתחומי המקרקעין, הבנייה והמימון. במשך השנים ליווה יזמים, חברות בנייה, בעלי קרקע, גופים מממנים והמערכת הבנקאית במאות פרויקטים מסוגים שונים ובהיקפים משמעותיים. במהלך הקריירה המקצועית הכין למעלה מ־1,000 חוות דעת כלכליות ושמאיות, לרבות מאות דוחות אפס, בדיקות כדאיות כלכלית ושומות עבור המערכת הבנקאית.</p>
         <p class="lecturer-bio">עד אוגוסט 2026 היה שותף במשרד גרינברג אולפינר שמאות מקרקעין, מהמשרדים המובילים, לאחר שעבד במשרד במשך כ־20 שנה. קודם לכן כיהן, בין היתר, כסמנכ"ל התאחדות הקבלנים, כמנהל הנכסים של התעשייה הצבאית וכעוזר כלכלי למנכ"ל משרד הבינוי והשיכון.</p>
         <div class="projects-title">תחומי מומחיות</div>
         <div class="projects-list">
@@ -1098,6 +1126,74 @@ section { padding: 80px 40px; }
           <span class="project-chip">התחדשות עירונית ומלונאות</span>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section" id="testimonials">
+  <div class="container">
+    <div class="section-title">ממליצים</div>
+    <div class="section-divider"></div>
+    <div class="testi-top">
+      <figure class="testi-card featured">
+        <blockquote class="testi-quote"><p>בני, יהלי, לקח חלק בקורס דוחות האפס של מיקי הימלפרב והתוצאה עלתה על כל מה שציפיתי.</p><p>יהלי הגיע לקורס ללא ידע באקסל ועם ידע מסוים בענף הבנייה, והקורס עזר לו לחבר בין הדברים שידע ולעשות בהם סדר, ללמוד דברים חדשים, לפתח הבנה מעמיקה יותר של ניתוח פרויקטים וכן שליטה בכלים טכניים ובאקסל.</p><p>מיקי מביא לקורס ניסיון של עשרות שנים, ידע עצום ויכולת נדירה להעביר את החומר בבהירות ובסבלנות. הערך המוסף שיהלי קיבל מהקורס פשוט מטורף. אני ממליץ עליו בלי היסוס לכל מי שרוצה להבין לעומק את עולם הנדל"ן והבנייה.</p></blockquote>
+        <figcaption class="testi-who"><div class="testi-name">רועי גיל</div><div class="testi-role">אלוני אופק</div></figcaption>
+      </figure>
+      <div class="testi-stack">
+      <figure class="testi-card">
+        <blockquote class="testi-quote"><p>זכיתי לעבוד עם מיקי. מקצוען ברמות הגבוהות ביותר! מומלץ</p></blockquote>
+        <figcaption class="testi-who"><div class="testi-name">יואב שינקין</div><div class="testi-role">שמאי מקרקעין</div></figcaption>
+      </figure>
+      <figure class="testi-card">
+        <blockquote class="testi-quote"><p>מקצוען בתחומו, עם המון ניסיון. מי שילמד אצלו יזכה</p></blockquote>
+        <figcaption class="testi-who"><div class="testi-name">סיגל יואלי</div><div class="testi-role">שמאית מקרקעין</div></figcaption>
+      </figure>
+      </div>
+    </div>
+    <div class="testi-featured">
+      <figure class="testi-card featured">
+        <blockquote class="testi-quote"><p>בתחילת דרכי המקצועית, לפני כ-15 שנים, הייתי מתמחה של מיקי. במהלך תקופת ההתמחות למדתי ממנו המון, ועם השנים הפכנו לחברים ולקולגות.</p><p>מיקי ניחן ביכולת העברת מידע ולימוד ברמה הגבוהה ביותר וללא פשרות. אני ממליץ בחום על קורס דוחות אפס. השקעה בטוחה!!</p></blockquote>
+        <figcaption class="testi-who"><div class="testi-name">מיכאל בדלוב</div><div class="testi-role">שמאי מקרקעין</div></figcaption>
+      </figure>
+      <figure class="testi-card featured">
+        <blockquote class="testi-quote"><p>הכרתי את מיקי בתחילת הדרך, כשהיה המאמן שלי בהתמחות בשמאות מקרקעין. רוב ההתמחות שלי הוקדשה לדוחות אפס, ומיקי לימד אותי את התחום מהיסוד. הוא מכיר את כל הרכיבים לעומק, ומסביר לא רק איך מחשבים אלא גם למה. ממנו למדתי לבדוק את ההנחות שעומדות מאחורי המספרים, לזהות סעיף עלות חסר או מחיר מכירה שלא מתאים לשוק, ולבנות דוח שאפשר לעמוד מאחוריו.</p><p>כמורה, מיקי סבלני וסבלנותו לא נגמרת. הוא מפרק נושא מורכב לשלבים ברורים, כך שגם מי שמגיע בלי ניסיון תופס מהר את ההיגיון. וחוץ מזה, אכפת לו באמת מהאנשים שלומדים ממנו. למי שרוצה ללמוד דוחות אפס באופן מעשי, ממי שעושה את העבודה הזאת וגם יודע ללמד אותה, אני ממליץ בחום על הקורס של מיקי.</p></blockquote>
+        <figcaption class="testi-who"><div class="testi-name">עדי אגסי</div><div class="testi-role">כלכלן ושמאי מקרקעין</div></figcaption>
+      </figure>
+      <figure class="testi-card featured">
+        <blockquote class="testi-quote"><p>במסגרת התמחותי בשמאות מקרקעין במשרד "גרינברג אולפינר", זכיתי לעבוד לצדו של מיקי הימלפרב במשך כשנה וחצי. במהלך תקופה זו למדתי ממיקי רבות, הן בפן המקצועי והן בפן האישי.</p><p>מיקי הוא איש מקצוע מהשורה הראשונה, בעל ידע מקצועי נרחב, יסודיות ויכולת ניתוח מעמיקה, לצד היותו מורה ומנטור מצוין, אשר יודע להעביר את הידע והניסיון שצבר בסבלנות ובמקצועיות רבה.</p><p>אין לי ספק כי חלק משמעותי מהידע ומהכלים המקצועיים שרכשתי בתחילת דרכי בתחום שמאות המקרקעין הם בזכותו. אני רואה במיקי אחד מאנשי המקצוע הטובים בתחום וממליץ עליו בחום וללא כל הסתייגות.</p></blockquote>
+        <figcaption class="testi-who"><div class="testi-name">גל ניר</div><div class="testi-role">שמאי מקרקעין וכלכלן<br>סמנכ"ל, מעלה הדר בע"מ</div></figcaption>
+      </figure>
+      <figure class="testi-card featured">
+        <blockquote class="testi-quote"><p>בשנים 2019 עד 2022 הייתי מתמחה של מיקי הימלפרב במשרד, ולמדתי ממנו את המקצוע מהיסוד: דוחות אפס ושומות מקרקעין.</p><p>מיקי הוא מקצוען ללא פשרות. הוא קפדן, מדויק ובעל ידע רחב ועמוק, והוא דרש מאיתנו לעבוד באותה רמה. אבל מעבר לכול, הוא מורה בחסד עליון. הוא יודע להסביר דברים מורכבים בצורה פשוטה וברורה, ולא חוסך מזמנו ומהידע שלו.</p><p>את מה שלמדתי ממנו אני לוקחת איתי עד היום, כשמאית מקרקעין מוסמכת ובתפקידי כמנהלת פרויקטים. אני ממליצה עליו בחום לכל מי שרוצה ללמוד את תחום דוחות האפס מהטובים ביותר.</p></blockquote>
+        <figcaption class="testi-who"><div class="testi-name">נטלי דגן</div><div class="testi-role">שמאית מקרקעין ומנהלת פרויקטים, חברת כאן בינוי</div></figcaption>
+      </figure>
+    </div>
+    <div class="testi-grid">
+      <figure class="testi-card">
+        <blockquote class="testi-quote"><p>מקצוען ברמות!! אם יש מישהו לקורס הזה, זה מיקי!</p></blockquote>
+        <figcaption class="testi-who"><div class="testi-name">יערה ליפקיס</div><div class="testi-role">עו"ד ושמאית מקרקעין</div></figcaption>
+      </figure>
+      <figure class="testi-card">
+        <blockquote class="testi-quote"><p>באמת עשית לי סדר בראש, כי גיליתי שהיה לי הרבה ידע, אבל בצורה מפוזרת.</p></blockquote>
+        <figcaption class="testi-who"><div class="testi-name">דריה מולגן</div><div class="testi-role">מנהלת תכנון ופיתוח פרויקטים, קבוצת טיטאן<br>משתתפת במחזור הראשון של הקורס</div></figcaption>
+      </figure>
+      <figure class="testi-card">
+        <blockquote class="testi-quote"><p>מרוצה מאוד ושמחה שנרשמתי לקורס. השיעורים מועברים בצורה מקצועית ומקיפה, בסבלנות רבה.</p></blockquote>
+        <figcaption class="testi-who"><div class="testi-name">טל תאיר שרעבי</div><div class="testi-role">בוגרת לימודי שמאות מקרקעין<br>משתתפת במחזור הראשון של הקורס</div></figcaption>
+      </figure>
+      <figure class="testi-card">
+        <blockquote class="testi-quote"><p>הקורס מצוין ואני לומד ממנו המון, והוא מועבר בצורה כיפית, קלילה ומעניינת.</p></blockquote>
+        <figcaption class="testi-who"><div class="testi-name">יהלי גיל</div><div class="testi-role">משתתף במחזור הראשון של הקורס</div></figcaption>
+      </figure>
+      <figure class="testi-card">
+        <blockquote class="testi-quote"><p>מקצוען ברמות הגבוהות! עם ידע וניסיון מטורפים, מי שילמד ירוויח בגדול</p></blockquote>
+        <figcaption class="testi-who"><div class="testi-name">ברוך ליבוביץ</div><div class="testi-role">שמאי מקרקעין</div></figcaption>
+      </figure>
+      <figure class="testi-card">
+        <blockquote class="testi-quote"><p>את צעדיי הראשונים כשמאי מקרקעין עשיתי לצד מיקי הימלפרב. הוא מקפיד על כל פרט, בקיא בכל היבטי התחום, והוא מורה אמיתי: סבלני, בהיר ונדיב בידע שלו.</p></blockquote>
+        <figcaption class="testi-who"><div class="testi-name">ניסים מרדכי</div><div class="testi-role">שמאי מקרקעין</div></figcaption>
+      </figure>
     </div>
   </div>
 </section>
