@@ -251,6 +251,8 @@ nav {
 /* ── TESTIMONIALS ── */
 .testi-section { background: var(--bg); }
 .testi-top { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; margin-bottom: 20px; }
+.testi-featured > .testi-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.testi-grid > .testi-card:nth-child(7):last-child { grid-column: 1 / -1; }
 .testi-stack { display: grid; grid-template-rows: 1fr 1fr; gap: 20px; min-width: 0; }
 .testi-featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 20px; }
 .testi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -1165,8 +1167,8 @@ section { padding: 80px 40px; }
         <figcaption class="testi-who"><div class="testi-name">גל ניר</div><div class="testi-role">שמאי מקרקעין וכלכלן<br>סמנכ"ל, מעלה הדר בע"מ</div></figcaption>
       </figure>
       <figure class="testi-card featured">
-        <blockquote class="testi-quote"><p>בשנים 2019 עד 2022 הייתי מתמחה של מיקי הימלפרב במשרד, ולמדתי ממנו את המקצוע מהיסוד: דוחות אפס ושומות מקרקעין.</p><p>מיקי הוא מקצוען ללא פשרות. הוא קפדן, מדויק ובעל ידע רחב ועמוק, והוא דרש מאיתנו לעבוד באותה רמה. אבל מעבר לכול, הוא מורה בחסד עליון. הוא יודע להסביר דברים מורכבים בצורה פשוטה וברורה, ולא חוסך מזמנו ומהידע שלו.</p><p>את מה שלמדתי ממנו אני לוקחת איתי עד היום, כשמאית מקרקעין מוסמכת ובתפקידי כמנהלת פרויקטים. אני ממליצה עליו בחום לכל מי שרוצה ללמוד את תחום דוחות האפס מהטובים ביותר.</p></blockquote>
-        <figcaption class="testi-who"><div class="testi-name">נטלי דגן</div><div class="testi-role">שמאית מקרקעין ומנהלת פרויקטים, חברת כאן בינוי</div></figcaption>
+        <blockquote class="testi-quote"><p>זכיתי לעבוד לצד מיקי למעלה מחמש שנים, תקופה שבה נחשפתי מקרוב למקצועיות, ליסודיות ולידע המקצועי הרחב שלו בתחום.</p><p>מעבר להיותו איש מקצוע מהשורה הראשונה, הוא מורה ומדריך מצוין, בעל יכולת יוצאת דופן להעביר ידע בצורה ברורה, מעמיקה ומדויקת. הוא אינו מסתפק בהסברים כלליים, אלא יורד לפרטי הפרטים, חוקר כל סוגיה לעומק, שם לב גם לדקויות הקטנות ביותר ויודע להנגיש ולהסביר נושאים מורכבים בצורה פשוטה, מובנת ומקצועית.</p><p>אני ממליצה עליו בחום ובביטחון מלא לכל מי שמעוניין ללמוד, להעמיק ולהתמקצע. הידע, הניסיון ויכולות ההדרכה שלו יעניקו ערך רב לכל מי שיבחר ללמוד אצלו.</p></blockquote>
+        <figcaption class="testi-who"><div class="testi-name">יעל בר</div><div class="testi-role">שמאית מקרקעין, גרינברג אולפינר</div></figcaption>
       </figure>
     </div>
     <div class="testi-grid">
@@ -1193,6 +1195,10 @@ section { padding: 80px 40px; }
       <figure class="testi-card">
         <blockquote class="testi-quote"><p>את צעדיי הראשונים כשמאי מקרקעין עשיתי לצד מיקי הימלפרב. הוא מקפיד על כל פרט, בקיא בכל היבטי התחום, והוא מורה אמיתי: סבלני, בהיר ונדיב בידע שלו.</p></blockquote>
         <figcaption class="testi-who"><div class="testi-name">ניסים מרדכי</div><div class="testi-role">שמאי מקרקעין</div></figcaption>
+      </figure>
+      <figure class="testi-card">
+        <blockquote class="testi-quote"><p>בשנים 2019 עד 2022 הייתי מתמחה של מיקי הימלפרב במשרד, ולמדתי ממנו את המקצוע מהיסוד: דוחות אפס ושומות מקרקעין.</p><p>מיקי הוא מקצוען ללא פשרות. הוא קפדן, מדויק ובעל ידע רחב ועמוק, והוא דרש מאיתנו לעבוד באותה רמה. אבל מעבר לכול, הוא מורה בחסד עליון. הוא יודע להסביר דברים מורכבים בצורה פשוטה וברורה, ולא חוסך מזמנו ומהידע שלו.</p><p>את מה שלמדתי ממנו אני לוקחת איתי עד היום, כשמאית מקרקעין מוסמכת ובתפקידי כמנהלת פרויקטים. אני ממליצה עליו בחום לכל מי שרוצה ללמוד את תחום דוחות האפס מהטובים ביותר.</p></blockquote>
+        <figcaption class="testi-who"><div class="testi-name">נטלי דגן</div><div class="testi-role">שמאית מקרקעין ומנהלת פרויקטים, חברת כאן בינוי</div></figcaption>
       </figure>
     </div>
   </div>
