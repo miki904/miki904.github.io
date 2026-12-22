@@ -1,0 +1,290 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><title>מיקי הימלפרב כלכלה ושמאות מקרקעין</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap">
+<style>
+/* Layout: white nav strip, dark hero with portrait, alternating light sections, project cards with big figures */
+:root{
+  --bg:#f2f3f5; --surface:#ffffff; --ink:#1b2433; --ink2:#4a5568; --ink3:#7a8494;
+  --navy:#10244f; --accent:#307ac0; --accent-dim:rgba(48,122,192,.12); --line:#dde1e7;
+  --hero:#16181d; --hero-ink:#f3f4f6; --hero-ink2:#b4bac5; --banner:#fff4d6; --banner-ink:#5c4400;
+  --font:'Heebo',Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12151b; --surface:#1b1f27; --ink:#eef0f3; --ink2:#b9c0cc; --ink3:#8a93a3;
+  --navy:#cfe0ff; --accent:#5aa0e6; --accent-dim:rgba(90,160,230,.16); --line:#2b313c;
+  --hero:#0d0f13; --banner:#3a2f10; --banner-ink:#f2deaa; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --surface:#1b1f27; --ink:#eef0f3; --ink2:#b9c0cc; --ink3:#8a93a3;
+  --navy:#cfe0ff; --accent:#5aa0e6; --accent-dim:rgba(90,160,230,.16); --line:#2b313c;
+  --hero:#0d0f13; --banner:#3a2f10; --banner-ink:#f2deaa; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.7;direction:rtl}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.2}
+a{color:inherit}
+.banner{background:var(--banner);color:var(--banner-ink);font-size:13px;text-align:center;padding:6px 16px}
+/* nav */
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+.logo-top{height:44px;width:auto;display:block}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a[aria-current]{color:#307ac0;border-bottom:2px solid #307ac0}
+nav a{text-decoration:none;font-weight:500;font-size:15px;color:#1b2433}
+nav a:hover{color:#307ac0}
+@media(max-width:760px){nav .wrap{flex-direction:column;align-items:flex-start;gap:6px}nav ul{gap:14px}nav a{font-size:14px}}
+/* hero */
+.hero{background:var(--hero);color:var(--hero-ink);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;align-items:end;gap:32px;padding-block:56px 0}
+.hero-copy{padding-bottom:56px;min-width:0}
+.eyebrow{font-size:14px;letter-spacing:.08em;color:var(--hero-ink2);font-weight:500;margin-bottom:14px}
+.hero h1{font-size:clamp(34px,5.2vw,58px);font-weight:900;letter-spacing:-.01em}
+.hero h1 span{color:#6fb0f0}
+.hero p{color:var(--hero-ink2);font-size:19px;max-width:34em;margin:20px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 24px;border-radius:4px;font-weight:700;text-decoration:none;font-size:16px}
+.btn-main{background:#307ac0;color:#fff}.btn-main:hover{background:#266199}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.35);color:#fff}.btn-ghost:hover{border-color:#fff}
+.hero-img{display:block;width:100%;height:auto;max-height:560px;object-fit:cover;object-position:center top;align-self:end}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-top:40px}.hero-img{max-height:420px}}
+/* facts strip */
+.facts{background:var(--surface);border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.fact{padding:26px 16px;border-inline-start:1px solid var(--line);min-width:0}
+.fact:first-child{border-inline-start:0}
+.fact b{display:block;font-size:34px;font-weight:800;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
+.fact span{font-size:14px;color:var(--ink2)}
+@media(max-width:760px){.facts .wrap{grid-template-columns:1fr 1fr}.fact:nth-child(3){border-inline-start:0}.fact{border-top:1px solid var(--line)}.fact:nth-child(-n+2){border-top:0}}
+/* sections */
+section{padding-block:72px}
+.sec-head{margin-bottom:36px;max-width:40em}
+.sec-head .eyebrow{color:var(--accent);margin-bottom:8px}
+.sec-head h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+.sec-head p{color:var(--ink2);margin:10px 0 0}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:22px;min-width:0}
+.card h3{font-size:18px;font-weight:700;margin-bottom:6px;color:var(--navy)}
+.card p{margin:0;font-size:15px;color:var(--ink2);line-height:1.6}
+/* projects */
+.proj{display:flex;flex-direction:column;gap:8px}
+.proj .where{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.03em}
+.proj .fig{font-size:30px;font-weight:800;color:var(--navy);line-height:1.1;font-variant-numeric:tabular-nums}
+.proj .fig small{font-size:14px;font-weight:500;color:var(--ink2)}
+.proj .role{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.feat{display:grid;grid-template-columns:1fr 1.1fr;gap:0;padding:0;overflow:hidden;margin-bottom:16px}
+.feat img{width:100%;height:100%;object-fit:cover;display:block;min-height:260px}
+.feat .proj{padding:24px}
+.feat.rev img{order:2}
+.proj .note{font-size:14px;color:var(--ink2);margin:0}
+@media(max-width:700px){.feat{grid-template-columns:1fr}}
+.more{margin-top:28px;padding:22px;background:var(--accent-dim);border-radius:6px}
+.more h3{font-size:17px;margin-bottom:8px}
+.more ul{margin:0;padding-inline-start:20px;color:var(--ink2);font-size:15px;columns:2;column-gap:32px}
+@media(max-width:700px){.more ul{columns:1}}
+/* clients */
+.clients{display:flex;flex-wrap:wrap;gap:10px}
+.clients span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 18px;font-weight:500;font-size:15px}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.split img{width:100%;height:auto;border-radius:6px;display:block}
+.split > *{min-width:0}
+@media(max-width:820px){.split{grid-template-columns:1fr;gap:28px}}
+.course{background:var(--surface);border-block:1px solid var(--line)}
+.course .when{display:inline-block;margin:14px 0 22px;padding:8px 14px;background:var(--accent-dim);border-radius:4px;font-weight:700;color:var(--navy)}
+.creds{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px;font-size:15px;color:var(--ink2)}
+.creds li{padding-inline-start:16px;position:relative}
+.creds li::before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:6px;height:6px;background:var(--accent)}
+/* team */
+.team{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.member{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.member .pic{aspect-ratio:4/5;width:100%;object-fit:cover;object-position:center top;display:block;background:var(--accent-dim)}
+.member .pic.empty{display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:900;color:var(--accent);border-bottom:1px dashed var(--accent)}
+.member .txt{padding:18px 20px 22px;display:flex;flex-direction:column;gap:4px}
+.member h3{font-size:20px;font-weight:800;color:var(--navy)}
+.member .title{font-size:15px;font-weight:700;color:var(--accent)}
+.member .bio{font-size:15px;color:var(--ink2);margin:8px 0 0;line-height:1.6}
+.member .fig{font-size:22px;font-weight:800;color:var(--navy);line-height:1.2;margin-top:6px;font-variant-numeric:tabular-nums}.member .fig small{font-size:13px;font-weight:500;color:var(--ink2)}
+.member .bio.todo{color:var(--ink3);font-style:italic}
+@media(max-width:600px){.team{grid-template-columns:1fr 1fr;gap:12px}.member .pic{aspect-ratio:1/1}.member .pic.empty{font-size:48px}.member .txt{padding:12px 12px 16px}.member h3{font-size:17px}.member .title{font-size:14px}.member .bio{font-size:14px}}
+/* contact */
+.contact{background:var(--hero);color:var(--hero-ink)}
+.contact .sec-head p{color:var(--hero-ink2)}
+.contact .sec-head .eyebrow{color:#6fb0f0}
+.bw{display:block;width:100%;height:auto;border-radius:6px;margin-bottom:24px}
+.cbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.ci{border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ci small{display:block;color:var(--hero-ink2);font-size:13px}
+.ci b{font-size:20px;font-weight:700;direction:ltr;unicode-bidi:plaintext;user-select:all;overflow-wrap:anywhere}
+.copy{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:4px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.copy:hover{border-color:#fff}
+:focus-visible{outline:3px solid #6fb0f0;outline-offset:2px}
+footer{background:var(--hero);color:var(--hero-ink2);font-size:13px;padding-block:20px;border-top:1px solid rgba(255,255,255,.1)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+</head><body>
+<div class="banner">טיוטה פרטית לעיון בלבד. לא לפרסום לפני 1.1.2027</div>
+
+<nav><div class="wrap">
+  <a href="#home" aria-label="מיקי הימלפרב, כלכלה ושמאות מקרקעין"><img class="logo-top" src="logo-top.png" alt="מיקי הימלפרב, כלכלה ושמאות מקרקעין"></a>
+  <ul>
+    <li><a href="#home">עמוד הבית</a></li>
+    <li><a href="#services">תחומי התמחות</a></li>
+    <li><a href="#projects">פרויקטים</a></li>
+    <li><a href="#about">אודות</a></li>
+    <li><a href="#team">הצוות</a></li>
+    <li><a href="#course">קורס דוחות אפס</a></li>
+    <li><a href="#contact">צור קשר</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero" data-view="home"><div class="wrap">
+  <div class="hero-copy">
+    <div class="eyebrow">כלכלה ושמאות מקרקעין</div>
+    <h1>הכלכלה של הפרויקט,<br><span>בראייה שמאית.</span></h1>
+    <p>ליווי שמאי וכלכלי ליזמים, חברות בנייה, בנקים ורשויות: דוחות אפס, בדיקות כדאיות, התחדשות עירונית ושומות. כ-33 שנות ניסיון במקרקעין, בבנייה ובמימון.</p>
+    <div class="btns">
+      <a class="btn btn-main" href="#contact">לתיאום שיחה</a>
+      <a class="btn btn-ghost" href="#projects">פרויקטים מייצגים</a>
+    </div>
+  </div>
+  <img class="hero-img" src="portrait-window.jpg" alt="מיקי הימלפרב ליד חלון">
+</div></header>
+
+<div class="facts" data-view="home"><div class="wrap">
+  <div class="fact"><b>33</b><span>שנות ניסיון במקרקעין, בבנייה ובמימון</span></div>
+  <div class="fact"><b>1,000+</b><span>חוות דעת כלכליות ושמאיות</span></div>
+  <div class="fact"><b>מאות</b><span>דוחות אפס ובדיקות כדאיות</span></div>
+  <div class="fact"><b>מרצה</b><span>מייסד ומרצה של קורס דוחות אפס ובדיקות כדאיות כלכלית</span></div>
+</div></div>
+
+<section data-view="services"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">תחומי התמחות</div><h2>מה המשרד עושה</h2><p>היכרות מעמיקה עם צורכי היזם, עם דרישות המערכת הבנקאית, ועם ועדות התכנון. שילוב של ראייה שמאית, הבנה כלכלית וניתוח הנדסי-תכנוני-משפטי, תוך ירידה לפרטים, זיהוי סיכונים והצגת ממצאים ברורים לקבלת החלטות.</p></div>
+  <div class="grid g4">
+    <div class="card"><h3>ליווי שמאי וכלכלי</h3><p>לחברות בנייה, לקבלנים ולבעלי קרקע.</p></div>
+    <div class="card"><h3>דוחות אפס ובדיקות כדאיות כלכלית</h3><p>בכל השימושים: מגורים, תעסוקה, מסחר, תעשייה, מלונאות ומרכזים לוגיסטיים.</p></div>
+    <div class="card"><h3>ליווי יזמים בהתחדשות עירונית</h3><p>ליווי פרויקטים, ליווי הליכי תכנון, הכנת דוחות כלכליים לבחינת ועדות התכנון, הכנה ואישור של שומות לפי תקן 21.1 ושל טבלאות הקצאה ואיזון.</p></div>
+    <div class="card"><h3>ליווי דיירים בהתחדשות עירונית</h3><p>אומדן שווי הדירות הקיימות ושכר הדירה הראוי, בחינת היקף הערבויות, מתן חוות דעת מקצועית לעורך הדין של הדיירים בנושאים שמאיים וכלכליים, וסיוע בבחירת יזם וקבלן מבצע.</p></div>
+    <div class="card"><h3>אשראי לבנייה וליווי פיננסי</h3><p>ייעוץ ובקרה לפרויקטים בשלבי הקמה והכנת דוחות ליווי למערכת הבנקאית.</p></div>
+    <div class="card"><h3>שומות מקרקעין</h3><p>שומות שעבוד לפי תקן 19, שומות לדוחות כספיים לפי תקן 17.1 (IFRS) ושומות שווי שוק.</p></div>
+    <div class="card"><h3>בדיקות טרום רכישה</h3><p>בדיקות שמאיות וכלכליות לנכסי מקרקעין לפני רכישה.</p></div>
+    <div class="card"><h3>תב"ע וטבלאות הקצאה ואיזון</h3><p>ליווי שמאי וכלכלי של תוכניות בניין עיר והכנת טבלאות הקצאה ואיזון.</p></div>
+    <div class="card"><h3>קבוצות רכישה</h3><p>דוחות אפס, בדיקות כדאיות כלכלית וליווי פיננסי לקבוצות רכישה ולקבוצות של בעלי קרקע.</p></div>
+    <div class="card"><h3>פרויקטים מורכבים</h3><p>ניתוח פרויקטים רחבי היקף בעלי מורכבות הנדסית, משפטית ותכנונית.</p></div>
+    <div class="card"><h3>חדלות פירעון</h3><p>ליווי כלכלי ושמאי בהליכי חדלות פירעון, חילוץ פרויקטים שנעצרו בעקבות חדלות הפירעון, עבודה מול נאמן, מפרק וכדומה.</p></div>
+    <div class="card"><h3>הדרכה והכשרה</h3><p>הכשרה מקצועית בתחום דוחות האפס ובדיקות הכדאיות הכלכלית: מייסד ומרצה של קורס דוחות אפס ובדיקות כדאיות כלכלית, ומרצה בקורס דוחות האפס של לשכת שמאי המקרקעין בישראל. לצד זאת, הכשרה וליווי של מתמחים ושמאים צעירים. <a href="https://m-himmelfarb.com/course/">לפרטים על הקורס</a></p></div>
+  </div>
+</div></section>
+
+<section data-view="projects"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">פרויקטים מייצגים</div><h2>מהשוק הסיטונאי ועד המגדלים בשרונה</h2><p>פרויקטים שבהם עסק מיקי הימלפרב במהלך שנות עבודתו, לרבות כשותף במשרד גרינברג אולפינר.</p></div>
+  <div class="card feat"><img src="bsr-city.jpg" alt="בסר סיטי בפתח תקווה, הדמיית לילה של ארבעת המגדלים"><div class="proj"><div class="where">פתח תקווה · ז'בוטינסקי ורבין</div><h3>בסר סיטי</h3><div class="fig">כ-150,400 <small>מ"ר ברוטו משרדים ב-4 מגדלים בני 28 קומות, כ-37,600 מ"ר ברוטו בכל מגדל</small></div><div class="fig">כ-25,300 <small>מ"ר מסחר ב-3 קומות, כולל קומה מינוס 1 ומסחר עליון</small></div><div class="fig">כ-97,000 <small>מ"ר מרתפים</small></div><p class="note">כולל כ-5,000 מ"ר שטחים עיליים לשימוש ציבורי, ועוד כ-3,000 מ"ר במרתף.</p><div class="role">דוחות אפס ושומות מקרקעין</div></div></div>
+  <div class="card feat rev"><img src="up-town.jpg" alt="UP TOWN בבת ים, מגדל המגורים והמגדל המעורב"><div class="proj"><div class="where">בת ים · ניסנבוים 37</div><h3>UP TOWN</h3><div class="fig">262 <small>יח"ד: 184 במגדל מגורים בן 47 קומות, ו-78 במגדל מעורב בן 28 קומות</small></div><div class="fig">כ-19,000 <small>מ"ר ברוטו משרדים בקומות התחתונות של המגדל המעורב</small></div><div class="fig">כ-13,000 <small>מ"ר ברוטו מסחר ב-3 קומות</small></div><div class="fig">כ-38,000 <small>מ"ר מרתף חניה ואחסנה ב-6 מפלסים</small></div><p class="note">כולל כ-800 מ"ר שטחים לשימוש ציבורי.</p><div class="role">דוחות אפס · מעל 100,000 מ"ר</div></div></div>
+  <div class="card feat"><img src="duo.jpg" alt="מתחם סומייל דרום, מגדלי DUO בתל אביב, הדמיית לילה" style="object-position:center 30%"><div class="proj"><div class="where">תל אביב · אבן גבירול וארלוזורוב</div><h3>מתחם סומייל דרום, מגדלי DUO</h3><div class="fig">כ-670 <small>יח"ד בשני מגדלים בני 50 קומות</small></div><div class="fig">כ-12,000 <small>מ"ר מסחר לשיווק ב-3 מבנים</small></div><div class="fig">כ-47,000 <small>מ"ר מרתפים ב-5 קומות, כ-1,150 מקומות חניה</small></div><p class="note">כולל מבנה ציבור של כ-1,900 מ"ר ברוטו.</p><div class="role">דוחות אפס ושומות לשעבוד</div></div></div>
+  <div class="card feat rev"><img src="muza.jpg" alt="פרויקט מוזה, סמינר הקיבוצים בתל אביב, שלושה מגדלים בשקיעה"><div class="proj"><div class="where">תל אביב · נמיר ורוקח</div><h3>פרויקט מוזה (סמינר הקיבוצים)</h3><div class="fig">450 <small>יח"ד ב-3 מגדלים בני 35 קומות ובבנייה מרקמית</small></div><div class="fig">כ-27,000 <small>מ"ר עיליים בקמפוס החדש לסמינר הקיבוצים, ועוד כ-14,000 מ"ר תת-קרקעיים, על 12 דונם</small></div><p class="note">כולל בריכה, מרכז ספורט ושטחים ציבוריים שיימסרו לעיריית תל אביב.</p><div class="role">כל דוחות האפס</div></div></div>
+  <div class="card feat"><img src="shuk.jpg" alt="פרויקט השוק הסיטונאי בתל אביב, בנייני מגורים"><div class="proj"><div class="where">תל אביב · החשמונאים וקרליבך</div><h3>פרויקט השוק הסיטונאי</h3><div class="fig">700+ <small>יח"ד ב-12 בנייני מגורים</small></div><div class="fig">קניון TLV</div><div class="role">כל דוחות האפס והליווי הפיננסי</div></div></div>
+  <div class="card feat rev"><img src="mahrozet.jpg" alt="פינוי-בינוי המחרוזת ביפו, הדמיית הפרויקט"><div class="proj"><div class="where">יפו · המחרוזת ושדרות ירושלים</div><h3>פינוי-בינוי המחרוזת</h3><div class="fig"><s>270</s> ← 700 <small>יח"ד</small></div><p class="note">תב"ע אושרה למתן תוקף: ינואר 2025.</p><div class="role">חוות דעת לפי תקן 21 וטבלאות הקצאה ואיזון</div></div></div>
+  <div class="card feat"><img src="sharona.jpg" alt="בסר שרונה בתל אביב, שלושה מגדלים בשעת דמדומים"><div class="proj"><div class="where">תל אביב · שרונה, רח' ארניה</div><h3>בסר שרונה</h3><div class="fig">420 <small>יח"ד ב-3 מגדלים בני עד 39 קומות</small></div><div class="fig">5 <small>קומות משרדים ומסחר, מתחת למגדלי המגורים</small></div><div class="fig">3 <small>בניינים לשימור</small></div><p class="note">בלב פארק שרונה, במרחק הליכה ממרכזי התרבות והמסחר של העיר.</p><div class="role">דוחות אפס עבור קבוצת הרכישה</div></div></div>
+  <div class="card feat rev"><img src="mahane.jpg" alt="בסר במחנה יהודה בירושלים, שני מגדלי מגורים"><div class="proj"><div class="where">ירושלים · מחנה יהודה</div><h3>בסר מחנה יהודה</h3><div class="fig">308 <small>יח"ד ב-2 מגדלי יוקרה בני 29 קומות</small></div><div class="fig">2 <small>מלונות במתחם: מלון עסקים ומלון בוטיק</small></div><div class="fig">בניינים לשימור</div><p class="note">בלב ירושלים, מעל שוק מחנה יהודה, בסמוך לתחנת הרכבת הקלה ובמרחק הליכה מהעיר העתיקה.</p><div class="role">דוחות אפס</div></div></div>
+  <div class="card feat"><img src="aviv.jpg" alt="פינוי-בינוי אביב בגבעתיים, הדמיית הפרויקט" style="object-position:center 45%"><div class="proj"><div class="where">גבעתיים · הסתדרות-המאבק</div><h3>פינוי-בינוי אביב בגבעתיים</h3><div class="fig"><s>311</s> ← 921 <small>יח"ד, ב-7 מגדלים</small></div><p class="note">ההדמיה מציגה את כלל התוכנית.</p><div class="role">דוחות אפס ל-5 מתחמים: ג', ד', ה', יא', יב'</div></div></div>
+  <div class="grid g4">
+    <div class="card proj"><div class="where">אשדוד · רובע ד', הרב שאולי והרצל</div><h3>פינוי-בינוי הרב שאולי</h3><div class="fig">212 <small>יח"ד: מגדל בן 35 קומות ושני בניינים בני 6 קומות</small></div><div class="fig">6 <small>קומות מסחר, תעסוקה ומבני ציבור</small></div><p class="note">תב"ע אושרה בוועדה המחוזית: אוקטובר 2025.</p></div>
+  </div>
+  <div class="more"><h3>ועוד</h3><ul>
+    <li>מלונאות בהרצליה, בת ים, אשקלון, אשדוד וים המלח</li>
+    <li>מרכזים לוגיסטיים בחולון, מודיעין, נתניה, פתח תקווה, עפולה, רמלה וחבל מודיעין</li>
+    <li>עשרות פרויקטים של הריסה ובנייה מחדש לפי תמ"א 38</li>
+  </ul></div>
+  <div style="margin-top:40px"><div class="eyebrow" style="color:var(--accent);margin-bottom:10px">ניסיון עבודה עם החברות המובילות במשק, לצד יזמי בוטיק</div>
+  <div class="clients"><span>בסר</span><span>אפריקה ישראל</span><span>אלקטרה</span><span>אשטרום</span><span>חג'ג'</span><span>שפיר</span><span>מנרב</span><span>גינדי</span><span>לוזון</span><span>קבוצת יצחקי</span><span>אביב מליסרון</span><span>המסרור</span><span>משה ובניו</span><span>מצלאוי</span></div></div>
+</div></section>
+
+<section data-view="about" class="course"><div class="wrap split">
+  <img src="portrait-glasses.jpg" alt="מיקי הימלפרב, שמאי מקרקעין וכלכלן">
+  <div>
+    <div class="eyebrow" style="color:var(--accent);font-weight:500;font-size:14px;letter-spacing:.08em;margin-bottom:8px">אודות</div>
+    <h2 style="font-size:clamp(26px,3.4vw,38px);font-weight:800">מיקי הימלפרב, שמאי מקרקעין וכלכלן</h2>
+    <p style="color:var(--ink2)">התחלתי את דרכי המקצועית ב-1993 כעוזר כלכלי למנכ"ל משרד הבינוי והשיכון. בהמשך הייתי סמנכ"ל התאחדות הקבלנים ומנהל הנכסים של התעשייה הצבאית. ב-20 השנים האחרונות עבדתי בתחום השמאות, מהן כשותף במשרד משנת 2016, ובינואר 2027 אני פותח משרד עצמאי.</p>
+    <ul class="creds">
+      <li>שמאי מקרקעין מוסמך, חבר בלשכת שמאי המקרקעין בישראל</li>
+      <li>בוגר החוג לכלכלה באוניברסיטת תל אביב בהצטיינות</li>
+      <li>היכרות עמוקה עם ועדות התכנון המקומיות והמחוזיות ועם דרישות המערכת הבנקאית</li>
+    </ul>
+  </div>
+</div></section>
+
+<section data-view="team"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">הצוות</div><h2>הצוות המקצועי</h2><p>כלכלה, משפט, שמאות והנדסה תחת קורת גג אחת.</p></div>
+  <div class="team">
+    <article class="member">
+      <img class="pic" src="portrait-glasses.jpg" alt="מיקי הימלפרב">
+      <div class="txt"><h3>מיקי הימלפרב</h3><div class="title">כלכלן ושמאי מקרקעין</div>
+      <p class="bio">מייסד המשרד. 33 שנות ניסיון בנדל"ן, במימון ובבנייה.</p>
+      <p class="bio">בעברו עוזר כלכלי למנכ"ל משרד הבינוי והשיכון, סמנכ"ל בהתאחדות הקבלנים, מנהל הנכסים של התעשייה הצבאית ושותף במשרד שמאים גרינברג אולפינר.</p></div>
+    </article>
+    <article class="member">
+      <img class="pic" src="karen.jpg" alt="קארן בן דוסא">
+      <div class="txt"><h3>קארן בן דוסא</h3><div class="title">כלכלנית ויועצת עסקית</div>
+      <p class="bio">בעלת תואר ראשון בכלכלה ומנהל עסקים ותואר שני במשפטים מאוניברסיטת בר-אילן. בעלת למעלה מ-25 שנות ניסיון בניהול כלכלי ועסקי בחברות מובילות, ביניהן שופרסל, שילב, סלקום ו-AHAVA.</p>
+      <p class="bio">קארן מתמחה בבדיקות כדאיות כלכלית, בקרה תקציבית, ניהול יחידות רווח והפסד P&amp;L, מעקב אחרי הסכמים ותמחורים, ניתוח ביצועים ובדיקות עמידה ביעדים.</p>
+      
+</div>
+    </article>
+    <article class="member">
+      <div class="pic empty" role="img" aria-label="התמונה תתווסף">ב</div>
+      <div class="txt"><h3>בן יעקב</h3><div class="title">שמאי מקרקעין</div>
+      <p class="bio todo">קורות חיים ותמונה יתווספו.</p></div>
+    </article>
+    <article class="member">
+      <div class="pic empty" role="img" aria-label="הלוגו יתווסף">ט</div>
+      <div class="txt"><h3>טופליין הנדסה</h3><div class="title">פיקוח הנדסי</div>
+      <div class="fig">25+ <small>שנות ניסיון</small></div><div class="fig" style="margin-top:0">500+ <small>פרויקטים</small></div>
+      <p class="bio">החברה פועלת בניהול, תכנון, פיקוח וביצוע פרויקטי בנייה, ומלווה את הפרויקט מהתכנון ועד המסירה.</p>
+      <p class="bio">החברה בהובלת שלומי בן עזרי, הנדסאי בניין, ו[שם השותף].</p></div>
+    </article>
+  </div>
+</div></section>
+
+<section data-view="course"><div class="wrap split">
+  <div>
+    <div class="eyebrow" style="color:var(--accent);font-weight:500;font-size:14px;letter-spacing:.08em;margin-bottom:8px">הדרכה</div>
+    <h2 style="font-size:clamp(26px,3.4vw,38px);font-weight:800">קורס דוחות אפס</h2>
+    <p style="color:var(--ink2)">קורס מקוון למי שקורא, בודק או מכין דוחות אפס: איך בנויים, איפה הטעויות נחבאות ואיך מפיקים מהם החלטה.</p>
+    <div class="when">מחזור 2: מתחיל ב-12 בינואר 2027, ימי שלישי בשעה 16:00</div>
+    <p style="color:var(--ink2);margin:0 0 20px">7 מפגשים, כ-20 שעות לימוד.</p>
+    <a class="btn btn-main" href="https://m-himmelfarb.com">לפרטים והרשמה</a>
+  </div>
+  <img src="lecture.jpg" alt="מיקי הימלפרב מעביר הרצאה על דוחות אפס">
+</div></section>
+
+<section data-view="contact home" class="contact"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">צור קשר</div><h2>יש פרויקט על השולחן?</h2><p>שיחה קצרה מספיקה כדי להבין אם ואיך אפשר לעזור.</p></div>
+  <img class="bw" src="portrait-bw.jpg" alt="מיקי הימלפרב, דיוקן בשחור-לבן">
+  <div class="cbox">
+    <div class="ci"><div><small>טלפון</small><b id="ph">052-2447808</b></div><button class="copy" data-t="ph">העתק</button></div>
+    <div class="ci"><div><small>דוא"ל</small><b id="em">miki@m-himmelfarb.com</b></div><button class="copy" data-t="em">העתק</button></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">מיקי הימלפרב · כלכלה ושמאות מקרקעין · www.m-himmelfarb.com</div></footer>
+
+<script>
+var VIEWS=['home','services','projects','about','team','course','contact'];
+function route(){
+  var h=(location.hash||'#home').slice(1); if(VIEWS.indexOf(h)<0)h='home';
+  document.querySelectorAll('[data-view]').forEach(function(e){e.hidden=e.dataset.view.split(' ').indexOf(h)<0});
+  document.querySelectorAll('nav ul a').forEach(function(a){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.dataset.t),txt=el.textContent;
+    function done(){var o=b.textContent;b.textContent='הועתק';setTimeout(function(){b.textContent=o},1500)}
+    function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+    try{navigator.clipboard.writeText(txt).then(done,sel)}catch(e){sel()}
+  });
+});
+</script>
+
+</body></html>
