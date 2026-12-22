@@ -51,7 +51,7 @@ nav a:hover{color:#307ac0}
 .facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
 .fact{padding:26px 16px;border-inline-start:1px solid var(--line);min-width:0}
 .fact:first-child{border-inline-start:0}
-.fact b{display:block;font-size:34px;font-weight:800;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
+.fact b{direction:ltr;text-align:right;display:block;font-size:34px;font-weight:800;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
 .fact span{font-size:14px;color:var(--ink2)}
 @media(max-width:760px){.facts .wrap{grid-template-columns:1fr 1fr}.fact:nth-child(3){border-inline-start:0}.fact{border-top:1px solid var(--line)}.fact:nth-child(-n+2){border-top:0}}
 /* sections */
@@ -94,6 +94,18 @@ section{padding-block:72px}
 .creds{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px;font-size:15px;color:var(--ink2)}
 .creds li{padding-inline-start:16px;position:relative}
 .creds li::before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:6px;height:6px;background:var(--accent)}
+/* about */
+.ab-h{font-size:clamp(30px,4vw,44px);font-weight:900}
+.ab-title{color:var(--accent);font-weight:700;font-size:18px;margin:6px 0 18px}
+.ab-p{color:var(--ink2);margin:0 0 14px}
+.ab-pic{width:100%;aspect-ratio:1/1.1;object-fit:cover;object-position:center 20%;border-radius:6px;display:block}
+.ab-facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.ab-facts .fact:first-child{border-inline-start:0}
+.ab-banner{display:block;width:100%;height:clamp(200px,34vw,380px);object-fit:cover;object-position:center 72%;border-radius:6px;margin-top:40px}
+.ab-two{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;margin-top:40px;align-items:start}
+.ab-two>*{min-width:0}
+.ab-sub{font-size:17px;margin-bottom:12px}
+@media(max-width:820px){.ab-two{grid-template-columns:1fr}}
 /* team */
 .team{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 .member{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
@@ -131,7 +143,6 @@ footer{background:var(--hero);color:var(--hero-ink2);font-size:13px;padding-bloc
     <li><a href="#services">תחומי התמחות</a></li>
     <li><a href="#projects">פרויקטים</a></li>
     <li><a href="#about">אודות</a></li>
-    <li><a href="#team">הצוות</a></li>
     <li><a href="#course">קורס דוחות אפס</a></li>
     <li><a href="#contact">צור קשר</a></li>
   </ul>
@@ -198,29 +209,50 @@ footer{background:var(--hero);color:var(--hero-ink2);font-size:13px;padding-bloc
   <div class="clients"><span>בסר</span><span>אפריקה ישראל</span><span>אלקטרה</span><span>אשטרום</span><span>חג'ג'</span><span>שפיר</span><span>מנרב</span><span>גינדי</span><span>לוזון</span><span>קבוצת יצחקי</span><span>אביב מליסרון</span><span>המסרור</span><span>משה ובניו</span><span>מצלאוי</span></div></div>
 </div></section>
 
-<section data-view="about" class="course"><div class="wrap split">
-  <img src="portrait-glasses.jpg" alt="מיקי הימלפרב, שמאי מקרקעין וכלכלן">
-  <div>
-    <div class="eyebrow" style="color:var(--accent);font-weight:500;font-size:14px;letter-spacing:.08em;margin-bottom:8px">אודות</div>
-    <h2 style="font-size:clamp(26px,3.4vw,38px);font-weight:800">מיקי הימלפרב, שמאי מקרקעין וכלכלן</h2>
-    <p style="color:var(--ink2)">התחלתי את דרכי המקצועית ב-1993 כעוזר כלכלי למנכ"ל משרד הבינוי והשיכון. בהמשך הייתי סמנכ"ל התאחדות הקבלנים ומנהל הנכסים של התעשייה הצבאית. ב-20 השנים האחרונות עבדתי בתחום השמאות, מהן כשותף במשרד משנת 2016, ובינואר 2027 אני פותח משרד עצמאי.</p>
-    <ul class="creds">
-      <li>שמאי מקרקעין מוסמך, חבר בלשכת שמאי המקרקעין בישראל</li>
-      <li>בוגר החוג לכלכלה באוניברסיטת תל אביב בהצטיינות</li>
-      <li>היכרות עמוקה עם ועדות התכנון המקומיות והמחוזיות ועם דרישות המערכת הבנקאית</li>
-    </ul>
+<section data-view="about"><div class="wrap">
+  <div class="split">
+    <div>
+      <h2 class="ab-h">מיקי הימלפרב</h2>
+      <div class="ab-title">כלכלן ושמאי מקרקעין</div>
+      <p class="ab-p">כלכלן ושמאי מקרקעין בעל ניסיון של כ-33 שנים בתחומי המקרקעין, הבנייה והמימון. במשך השנים ליווה יזמים, חברות בנייה, בעלי קרקע, גופים מממנים והמערכת הבנקאית במאות פרויקטים מסוגים שונים ובהיקפים משמעותיים. במהלך הקריירה המקצועית הכין למעלה מ-1,000 חוות דעת כלכליות ושמאיות, לרבות מאות דוחות אפס, בדיקות כדאיות כלכלית ושומות עבור המערכת הבנקאית.</p>
+      <p class="ab-p">עד אוגוסט 2026 היה שותף במשרד גרינברג אולפינר שמאות מקרקעין, מהמשרדים המובילים, לאחר שעבד במשרד כ-20 שנה. קודם לכן כיהן, בין היתר, כסמנכ"ל התאחדות הקבלנים, כמנהל הנכסים של התעשייה הצבאית וכעוזר כלכלי למנכ"ל משרד הבינוי והשיכון.</p>
+      <ul class="creds">
+        <li>שמאי מקרקעין מוסמך, חבר בלשכת שמאי המקרקעין בישראל מאז 2013.</li>
+        <li>בוגר החוג לכלכלה באוניברסיטת תל אביב בהצטיינות.</li>
+        <li>היכרות עמוקה עם ועדות התכנון המקומיות והמחוזיות ועם דרישות המערכת הבנקאית.</li>
+      </ul>
+    </div>
+    <img class="ab-pic" src="about-smile.jpg" alt="מיקי הימלפרב, שמאי מקרקעין וכלכלן">
   </div>
-</div></section>
-
-<section data-view="team"><div class="wrap">
-  <div class="sec-head"><div class="eyebrow">הצוות</div><h2>הצוות המקצועי</h2><p>כלכלה, משפט, שמאות והנדסה תחת קורת גג אחת.</p></div>
+  <div class="ab-facts">
+    <div class="fact"><b>33+</b><span>שנות ניסיון</span></div>
+    <div class="fact"><b>1,000+</b><span>חוות דעת</span></div>
+    <div class="fact"><b>מאות</b><span>דוחות אפס</span></div>
+  </div>
+  <img class="ab-banner" src="about-night.jpg" alt="מיקי הימלפרב עובד בשעת ערב מול נוף גגות תל אביב">
+  <div class="ab-two">
+    <div class="more" style="margin-top:0">
+      <h3>תחומי מומחיות</h3>
+      <ul style="columns:1">
+        <li>דוחות אפס ובדיקות כדאיות כלכלית</li>
+        <li>התחדשות עירונית וחוות דעת לפי תקן 21</li>
+        <li>ליווי יזמים וחברות בנייה</li>
+        <li>ליווי פיננסי ואשראי לבנייה</li>
+        <li>שומות למערכת הבנקאית</li>
+        <li>שומות לפי תקני IFRS</li>
+        <li>טבלאות הקצאה ואיזון</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="ab-sub">פרויקטים נבחרים</h3>
+      <div class="clients">
+        <span>השוק הסיטונאי, תל אביב</span><span>DUO, סומייל דרום</span><span>בסר סיטי, פתח תקווה</span><span>בסר שרונה, תל אביב</span><span>סמינר הקיבוצים</span><span>UP TOWN, בת ים</span><span>מתחם המחרוזת, יפו</span>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-main" href="#projects">לכל הפרויקטים</a></p>
+    </div>
+  </div>
+  <div class="sec-head" style="margin-top:56px"><h2>הצוות המקצועי</h2><p>כלכלה, משפט, שמאות והנדסה תחת קורת גג אחת.</p></div>
   <div class="team">
-    <article class="member">
-      <img class="pic" src="portrait-glasses.jpg" alt="מיקי הימלפרב">
-      <div class="txt"><h3>מיקי הימלפרב</h3><div class="title">כלכלן ושמאי מקרקעין</div>
-      <p class="bio">מייסד המשרד. 33 שנות ניסיון בנדל"ן, במימון ובבנייה.</p>
-      <p class="bio">בעברו עוזר כלכלי למנכ"ל משרד הבינוי והשיכון, סמנכ"ל בהתאחדות הקבלנים, מנהל הנכסים של התעשייה הצבאית ושותף במשרד שמאים גרינברג אולפינר.</p></div>
-    </article>
     <article class="member">
       <img class="pic" src="karen.jpg" alt="קארן בן דוסא">
       <div class="txt"><h3>קארן בן דוסא</h3><div class="title">כלכלנית ויועצת עסקית</div>
@@ -270,7 +302,7 @@ footer{background:var(--hero);color:var(--hero-ink2);font-size:13px;padding-bloc
 <script>
 var VIEWS=['home','services','projects','about','team','course','contact'];
 function route(){
-  var h=(location.hash||'#home').slice(1); if(VIEWS.indexOf(h)<0)h='home';
+  var h=(location.hash||'#home').slice(1); if(h==='team')h='about'; if(VIEWS.indexOf(h)<0)h='home';
   document.querySelectorAll('[data-view]').forEach(function(e){e.hidden=e.dataset.view.split(' ').indexOf(h)<0});
   document.querySelectorAll('nav ul a').forEach(function(a){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   window.scrollTo(0,0);
