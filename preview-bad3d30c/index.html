@@ -31,7 +31,7 @@ nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 nav a[aria-current]{color:#307ac0;border-bottom:2px solid #307ac0}
 nav a{text-decoration:none;font-weight:500;font-size:15px;color:#1b2433}
 nav a:hover{color:#307ac0}
-@media(max-width:760px){.logo-top{height:50px}nav .wrap{flex-direction:column;align-items:flex-start;gap:6px}nav ul{gap:14px}nav a{font-size:14px}}
+@media(max-width:760px){.logo-top{height:50px}nav .wrap{flex-direction:column;align-items:flex-start;gap:6px}nav .wrap>a{order:-1;align-self:flex-end}nav ul{gap:14px}nav a{font-size:14px}}
 /* hero */
 .hero{background:var(--hero);color:var(--hero-ink);overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;align-items:end;gap:32px;padding-block:56px 0}
@@ -126,7 +126,6 @@ footer{background:var(--hero);color:var(--hero-ink2);font-size:13px;padding-bloc
 <div class="banner">טיוטה פרטית לעיון בלבד. לא לפרסום לפני 1.1.2027</div>
 
 <nav><div class="wrap">
-  <a href="#home" aria-label="מיקי הימלפרב, כלכלה ושמאות מקרקעין"><img class="logo-top" src="logo-top.png" alt="מיקי הימלפרב, כלכלה ושמאות מקרקעין"></a>
   <ul>
     <li><a href="#home">עמוד הבית</a></li>
     <li><a href="#services">תחומי התמחות</a></li>
@@ -136,6 +135,7 @@ footer{background:var(--hero);color:var(--hero-ink2);font-size:13px;padding-bloc
     <li><a href="#course">קורס דוחות אפס</a></li>
     <li><a href="#contact">צור קשר</a></li>
   </ul>
+  <a href="#home" aria-label="מיקי הימלפרב, כלכלה ושמאות מקרקעין"><img class="logo-top" src="logo-top.png" alt="מיקי הימלפרב, כלכלה ושמאות מקרקעין"></a>
 </div></nav>
 
 <header class="hero" data-view="home"><div class="wrap">
