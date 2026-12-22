@@ -25,13 +25,13 @@ a{color:inherit}
 .banner{background:var(--banner);color:var(--banner-ink);font-size:13px;text-align:center;padding:6px 16px}
 /* nav */
 nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
-.logo-top{height:44px;width:auto;display:block}
-nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.logo-top{height:52px;width:auto;display:block}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 nav a[aria-current]{color:#307ac0;border-bottom:2px solid #307ac0}
 nav a{text-decoration:none;font-weight:500;font-size:15px;color:#1b2433}
 nav a:hover{color:#307ac0}
-@media(max-width:760px){nav .wrap{flex-direction:column;align-items:flex-start;gap:6px}nav ul{gap:14px}nav a{font-size:14px}}
+@media(max-width:760px){.logo-top{height:50px}nav .wrap{flex-direction:column;align-items:flex-start;gap:6px}nav ul{gap:14px}nav a{font-size:14px}}
 /* hero */
 .hero{background:var(--hero);color:var(--hero-ink);overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;align-items:end;gap:32px;padding-block:56px 0}
@@ -140,9 +140,8 @@ footer{background:var(--hero);color:var(--hero-ink2);font-size:13px;padding-bloc
 
 <header class="hero" data-view="home"><div class="wrap">
   <div class="hero-copy">
-    <div class="eyebrow">כלכלה ושמאות מקרקעין</div>
-    <h1>הכלכלה של הפרויקט,<br><span>בראייה שמאית.</span></h1>
-    <p>ליווי שמאי וכלכלי ליזמים, חברות בנייה, בנקים ורשויות: דוחות אפס, בדיקות כדאיות, התחדשות עירונית ושומות. כ-33 שנות ניסיון במקרקעין, בבנייה ובמימון.</p>
+    <h1>כאן תבוא כותרת שיווקית שטרם הוחלט אודותיה.</h1>
+    <p>דוחות אפס, בדיקות כדאיות כלכלית, שומות מקרקעין, התחדשות עירונית, ליווי דיירים בהתחדשות עירונית. כ-33 שנות ניסיון במקרקעין, בבנייה ובמימון.</p>
     <div class="btns">
       <a class="btn btn-main" href="#contact">לתיאום שיחה</a>
       <a class="btn btn-ghost" href="#projects">פרויקטים מייצגים</a>
@@ -257,7 +256,7 @@ footer{background:var(--hero);color:var(--hero-ink2);font-size:13px;padding-bloc
   <img src="lecture.jpg" alt="מיקי הימלפרב מעביר הרצאה על דוחות אפס">
 </div></section>
 
-<section data-view="contact home" class="contact"><div class="wrap">
+<section data-view="contact" class="contact"><div class="wrap">
   <div class="sec-head"><div class="eyebrow">צור קשר</div><h2>יש פרויקט על השולחן?</h2><p>שיחה קצרה מספיקה כדי להבין אם ואיך אפשר לעזור.</p></div>
   <img class="bw" src="portrait-bw.jpg" alt="מיקי הימלפרב, דיוקן בשחור-לבן">
   <div class="cbox">
