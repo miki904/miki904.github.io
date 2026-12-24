@@ -827,7 +827,7 @@ section { padding: 80px 40px; }
   </ul>
 </nav>
 
-<a href="#register" style="display:block;background:#307ac0;color:#fff;text-align:center;font-family:var(--font);font-weight:800;font-size:1.15rem;padding:14px 16px;text-decoration:none">מחזור מספר 1 יצא לדרך בתחילת נובמבר &nbsp;|&nbsp; ההרשמה פתוחה למחזור מספר 2 ולמחזור מספר 3 ←</a>
+<a href="#register" style="display:block;background:#307ac0;color:#fff;text-align:center;font-family:var(--font);font-weight:800;font-size:1.15rem;padding:14px 16px;text-decoration:none">מחזור מספר 1 הסתיים &nbsp;|&nbsp; ההרשמה פתוחה למחזור מספר 2 ולמחזור מספר 3 ←</a>
 <!-- HERO -->
 <div class="hero">
   <div class="hero-inner">
@@ -860,7 +860,7 @@ section { padding: 80px 40px; }
         <span class="date-chip">2.2.27</span>
         <span class="date-chip">9.2.27</span>
         <span class="date-chip">16.2.27</span>
-         <span class="date-chip clarify">23.2.27 (מפגש שאלות ותשובות על התרגיל המסכם)</span>
+        <span class="date-chip clarify">מועד המפגש על התרגיל המסכם ייקבע בהמשך</span>
       </div>
       <div class="dates-time-note">המפגשים יחלו בשעה 16:00</div>
     </div>
@@ -1319,7 +1319,7 @@ function submitForm() {
   const company = document.getElementById('company').value.trim();
   const role = document.getElementById('role').value.trim();
   const cohort = document.getElementById('cohort').value;
-  const education = ('מחזור ' + cohort + ' | ' + document.getElementById('education').value.trim()).replace(/ \| $/, '');
+  const education = document.getElementById('education').value.trim();
 
   if (!cohort) {
     alert('נא לבחור מחזור.');
