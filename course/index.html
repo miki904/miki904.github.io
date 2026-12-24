@@ -803,7 +803,11 @@ section { padding: 80px 40px; }
   .creds-bar { flex-direction: column; }
   .cred { border-left: none; border-bottom: 1px solid var(--border); }
   .detail-item { padding: 8px 8px; }
-  .details-grid .detail-value { font-size: 1rem; }
+  .details-grid .detail-value { font-size: 0.92rem; }
+  .details-grid { gap: 0; }
+  .details-grid .detail-item { padding: 8px 5px; }
+  .details-grid .detail-item:not(:first-child) { flex: none; }
+  .details-grid .detail-item:first-child { flex: 0 1 auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -823,7 +827,7 @@ section { padding: 80px 40px; }
   </ul>
 </nav>
 
-<a href="#register" style="display:block;background:#307ac0;color:#fff;text-align:center;font-family:var(--font);font-weight:800;font-size:1.15rem;padding:14px 16px;text-decoration:none">מחזור מספר 1 יצא לדרך בתחילת נובמבר &nbsp;|&nbsp; להרשמה למחזור מספר 2 ←</a>
+<a href="#register" style="display:block;background:#307ac0;color:#fff;text-align:center;font-family:var(--font);font-weight:800;font-size:1.15rem;padding:14px 16px;text-decoration:none">מחזור מספר 1 יצא לדרך בתחילת נובמבר &nbsp;|&nbsp; ההרשמה פתוחה למחזור מספר 2 ולמחזור מספר 3 ←</a>
 <!-- HERO -->
 <div class="hero">
   <div class="hero-inner">
@@ -859,6 +863,15 @@ section { padding: 80px 40px; }
          <span class="date-chip clarify">23.2.27 (מפגש שאלות ותשובות על התרגיל המסכם)</span>
       </div>
       <div class="dates-time-note">המפגשים יחלו בשעה 16:00</div>
+    </div>
+    <div class="dates-row">
+      <div class="dates-label">מחזור מספר 3, בשעות הצהריים</div>
+      <div class="dates-chips">
+        <span class="date-chip">מתחיל ב-16.3.27</span>
+        <span class="date-chip">6 מפגשים בימי שלישי</span>
+        <span class="date-chip clarify">מועד המפגש על התרגיל המסכם ייקבע בהמשך</span>
+      </div>
+      <div class="dates-time-note">המפגשים יתקיימו בין השעות 12:00 ל-15:00</div>
     </div>
     <div class="price-note">
       עלות ההשתתפות: <span class="price-highlight">5,000 ₪</span> בתוספת מע"מ
@@ -1236,8 +1249,16 @@ section { padding: 80px 40px; }
       </div>
 
       <div class="reg-form" id="regForm">
-        <div class="form-title">טופס הרשמה למחזור מספר 2</div>
+        <div class="form-title">טופס הרשמה לקורס</div>
         <div id="formContent">
+          <div class="form-group">
+            <label for="cohort">בחירת מחזור *</label>
+            <select id="cohort" required>
+              <option value="">יש לבחור מחזור</option>
+              <option value="2">מחזור מספר 2: מתחיל ב-12.1.27, בשעה 16:00</option>
+              <option value="3">מחזור מספר 3: מתחיל ב-16.3.27, 12:00 עד 15:00</option>
+            </select>
+          </div>
           <div class="form-row">
             <div class="form-group">
               <label for="fname">שם מלא *</label>
@@ -1293,7 +1314,14 @@ function submitForm() {
   const email = document.getElementById('email').value.trim();
   const company = document.getElementById('company').value.trim();
   const role = document.getElementById('role').value.trim();
-  const education = document.getElementById('education').value.trim();
+  const cohort = document.getElementById('cohort').value;
+  const education = ('מחזור ' + cohort + ' | ' + document.getElementById('education').value.trim()).replace(/ \| $/, '');
+
+  if (!cohort) {
+    alert('נא לבחור מחזור.');
+    document.getElementById('cohort').focus();
+    return;
+  }
 
   if (!fname || !phone || !email) {
     alert('נא למלא את כל השדות החובה (שם, טלפון, אימייל)');
@@ -1328,7 +1356,7 @@ function submitForm() {
     method: 'POST',
     mode: 'no-cors',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ fname, phone, email, company, role, education })
+    body: JSON.stringify({ fname, phone, email, company, role, education, cohort })
   })
     .then(showSuccess)
     .catch(showError);
