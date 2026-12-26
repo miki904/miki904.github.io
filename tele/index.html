@@ -5,7 +5,8 @@ html,body{height:100%;background:#000;color:#fff;font-family:Heebo,Roboto,Arial,
 #cam,#play{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}#cam{transform:scaleX(-1)}#play{object-fit:contain;background:#000}
 #win{position:fixed;top:0;left:0;right:0;height:36%;z-index:2;background:#000;overflow:hidden;padding-top:env(safe-area-inset-top)}
 #txt{position:absolute;left:12%;right:12%;top:0;text-align:center;font-weight:700;line-height:1.35;will-change:transform}
-#txt p{margin-bottom:.75em}#txt b{color:#ffc557}#txt .pz{display:inline-block;margin:0 auto .75em;padding:.1em .7em;border-radius:.5em;background:#e5322d;color:#fff;font-size:.8em}#txt .pz.on{background:#1d8a4e}#txt div{text-align:center}
+#txt p{margin-bottom:.75em}#txt b{color:#ffc557}#txt i{font-style:normal;opacity:.36;transition:opacity .15s}#txt i.now{opacity:1}#ar{position:absolute;right:5px;width:0;height:0;border:13px solid transparent;border-right:20px solid #ffc557;border-left:0;transform:scaleX(-1) rotate(180deg)}
+#txt .pz{display:inline-block;margin:0 auto .75em;padding:.1em .7em;border-radius:.5em;background:#e5322d;color:#fff;font-size:.8em}#txt .pz.on{background:#1d8a4e}#txt div{text-align:center}
 #fr{position:fixed;left:50%;transform:translateX(-50%);border:4px solid #fff;border-radius:18px;box-shadow:0 0 0 9999px #000b;pointer-events:none}#fr svg{position:absolute;inset:0;width:100%;height:100%}#fr span{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:17px;font-weight:700;text-shadow:0 0 6px #000,0 0 6px #000}#fr.on{border-color:#e5322d}#fr.on svg,#fr.on span{display:none}
 .bar{z-index:3;position:fixed;left:0;right:0;bottom:0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;align-items:center}
 .row{display:flex;gap:10px;align-items:center;justify-content:center;width:100%;font-size:18px}
@@ -20,14 +21,14 @@ button.s{min-width:54px;padding:0;font-size:26px;background:#ffffff2e;color:#fff
 </style></head><body>
 <video id="cam" autoplay playsinline muted></video>
 <div id="fr" hidden><svg viewBox="0 0 94 100"><ellipse cx="47" cy="42" rx="19" ry="26" fill="none" stroke="#ffc557" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M12 100C14 80 32 75 47 75S80 80 82 100" fill="none" stroke="#ffc557" stroke-width="1.2" stroke-dasharray="4 3"/></svg><span>מה שבמסגרת ייכנס לסרטון</span></div>
-<div id="win" hidden><div id="txt"></div></div>
+<div id="win" hidden><div id="txt"></div><div id="ar"></div></div>
 <div id="cnt" hidden></div><div id="tm" hidden></div>
 <div class="bar" id="ctl" hidden>
  <div class="row" id="set"><button class="s" id="sm" aria-label="לאט יותר">−</button><span class="lab" id="sl"></span><button class="s" id="sp" aria-label="מהר יותר">+</button><button class="s" id="zm" aria-label="טקסט קטן יותר">א−</button><button class="s" id="zp" aria-label="טקסט גדול יותר">א+</button></div>
  <div class="row"><button id="try" class="s" style="padding:0 16px;font-size:18px">ניסיון בלי צילום</button><button id="rec" aria-label="צלם"></button></div>
 </div>
 <div id="rev" hidden><video id="play" controls playsinline></video><div class="bar" style="bottom:70px;background:none"><div id="info" style="text-shadow:0 0 6px #000;text-align:center"></div><div class="row"><button id="save">שמור</button><button id="share">שתף</button><button id="again">צלם שוב</button></div></div></div>
-<div id="start"><h1>טלפרומפטר</h1><ol><li>העמד את הטלפון לאורך, בגובה העיניים.</li><li>חלון או אור מולך.</li><li>מקם את הפנים בתוך האליפסה שבמסגרת. רק מה שבמסגרת ייכנס לסרטון.</li><li>הטקסט רץ למעלה, ליד העדשה.</li><li>בסימון "עצור" הטקסט נעצר לבד וממשיך לבד. שתוק והמשך להסתכל לעדשה.</li><li>נגיעה בטקסט עוצרת אותו, ונגיעה נוספת ממשיכה.</li></ol><div id="msg"></div><button id="go">הפעל מצלמה</button></div>
+<div id="start"><h1>טלפרומפטר</h1><ol><li>העמד את הטלפון לאורך, בגובה העיניים.</li><li>חלון או אור מולך.</li><li>מקם את הפנים בתוך האליפסה שבמסגרת. רק מה שבמסגרת ייכנס לסרטון.</li><li>הקרא את השורה הבהירה, זו שהחץ לידה.</li><li>בסימון "עצור" הטקסט נעצר לבד וממשיך לבד. שתוק והמשך להסתכל לעדשה.</li><li>נגיעה בטקסט עוצרת אותו, ונגיעה נוספת ממשיכה.</li></ol><div id="msg"></div><button id="go">הפעל מצלמה</button></div>
 <script>
 var T=['פרט אחד <b>קטן</b> יכול להפוך ב-180 מעלות את מסקנות דוח אפס.','לפעמים יש <b>קצה חוט</b> קטן, שאם מושכים אותו, כל התמונה העסקית משתנה.','זו יכולה להיות הערה לא מובנת <b>בנסח הטאבו</b>, שמתבררת כמחויבות חוזית שמכבידה על התקציב.','זה יכול להיות <b>קו ביוב עתיק</b> שעובר בתת הקרקע, ופינויו מעכב את הביצוע במספר שנים.','זה גם יכול להיות <b>שלט קטן</b>, חצי רחוב ליד, שמלמד על זיהום קרקע מתחנת דלק ישנה, שנסגרה מזמן.','עלות לא צפויה,<br>עיכוב לוח זמנים,<br>חור בתקציב,<br>רווחיות שצונחת,<br>סיכון שנוסק,<br>ודגלים אדומים בכל פינה.','הכול קשור <b>להכול</b>.<br>דיוק מוביל לדיוק.<br>ליקוי אחד יוצר ליקוי שני.','בקורס דוחות אפס לומדים לראות את <b>כל התמונה</b>, ולמשוך בקצה החוט <b>הנכון</b>.','ההרשמה למחזורים הקרובים נפתחה.<br>הפרטים כאן.'];
 var $=function(i){return document.getElementById(i)},stream,mr,chunks=[],blob,name,url,run=false,paused=false,recOn=false,busy=false,pos=0,last=0,t0=0,spd=5,size=34,lock;
@@ -36,17 +37,22 @@ var P=[3,2,1,1,1,2,1,2,0];
 $('txt').innerHTML=T.map(function(p,i){return '<p>'+p+'</p>'+(P[i]?'<div><span class="pz" data-s="'+P[i]+'"></span></div>':'')}).join('');
 var Z=[].slice.call(document.querySelectorAll('.pz')),zi=0,hold=0;
 function lab(z,n){z.textContent='עצור '+n}
-function zr(){zi=0;hold=0;Z.forEach(function(z){z.classList.remove('on');lab(z,z.dataset.s)})}zr();
+function zr(){zi=0;hold=0;li=0;le=0;Z.forEach(function(z){z.classList.remove('on');lab(z,z.dataset.s)});if(LN&&LN.length)mark()}
 function lead(){return Math.max(44,$('win').clientHeight*.16)}
 function frame(){var v=$('cam'),W=innerWidth,H=innerHeight,w=v.videoWidth||1080,h=v.videoHeight||1920,k=Math.max(W/w,H/h),g=Math.min(w*760/1080*k,H*.42);$('fr').style.height=g+'px';$('fr').style.width=g*.94+'px';$('fr').style.top=H*.375+'px'}
-addEventListener('resize',function(){frame();draw()});$('cam').addEventListener('loadedmetadata',frame);
-function end(){return $('txt').offsetHeight-size*1.3}
+addEventListener('resize',function(){frame();if(!run&&LN.length){build();draw()}});$('cam').addEventListener('loadedmetadata',frame);
 function draw(){$('txt').style.transform='translateY('+(lead()-pos)+'px)'}
-function ui(){$('txt').style.fontSize=size+'px';$('sl').textContent='מהירות '+spd;draw();try{localStorage.spd=spd;localStorage.size=size}catch(e){}}
-function secs(){return 96-spd*7}
-function tick(t){if(!run)return;var d=Math.min(1,(t-last)/1000);last=t;if(!paused){if(hold>0){hold-=d;lab(Z[zi],Math.max(1,Math.ceil(hold)));if(hold<=0){Z[zi].textContent='המשך';zi++}}else{pos+=end()/secs()*d;if(zi<Z.length&&pos>=Z[zi].parentNode.offsetTop){pos=Z[zi].parentNode.offsetTop;hold=+Z[zi].dataset.s;Z[zi].classList.add('on')}draw()}}
+function ui(){$('txt').style.fontSize=size+'px';$('sl').textContent='מהירות '+spd;zr();build();draw();try{localStorage.spd=spd;localStorage.size=size}catch(e){}}
+var LN=[],li=0,le=0;
+(function wrap(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType==3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(w){if(!w.trim()){f.append(w);return}var e=document.createElement('i');e.textContent=w;f.append(e)});c.replaceWith(f)}else if(!c.classList.contains('pz'))wrap(c)})})($('txt'));
+function build(){LN=[];[].forEach.call($('txt').children,function(b){if(b.tagName=='P'){var l=null;b.querySelectorAll('i').forEach(function(e){var y=e.offsetTop;if(!l||Math.abs(y-l.y)>size*.6){l={y:y,e:[],n:0,z:null};LN.push(l)}l.e.push(e);l.n+=e.textContent.length+1})}else LN[LN.length-1].z=b.firstChild});mark()}
+function mark(){LN.forEach(function(l,k){l.e.forEach(function(e){e.classList.toggle('now',k==li&&hold<=0)})});$('ar').style.top=lead()+size*.67-13+'px';$('ar').hidden=hold>0||li>=LN.length}
+function tick(t){if(!run)return;var d=Math.min(1,(t-last)/1000);last=t;
+ if(!paused){if(hold>0){hold-=d;lab(Z[zi],Math.max(1,Math.ceil(hold)));if(hold<=0){Z[zi].textContent='המשך';zi++;li++;le=0;mark()}}
+  else{le+=d;var l=LN[li];if(le>=Math.max(.7,l.n/(6+spd))){if(l.z){hold=+l.z.dataset.s;l.z.classList.add('on')}else{li++;le=0}mark()}}}
+ var g=hold>0?Z[zi].parentNode.offsetTop:li<LN.length?LN[li].y:pos;pos+=(g-pos)*Math.min(1,d*7);draw();
  if(recOn){var s=Math.floor((Date.now()-t0)/1000);$('tm').textContent='מצלם '+Math.floor(s/60)+':'+('0'+s%60).slice(-2)+(paused?', הטקסט עצור':'')}
- if(pos>=end()+size*2){run=false;setTimeout(function(){if(busy)stop()},recOn?1500:300);return}requestAnimationFrame(tick)}
+ if(li>=LN.length){run=false;setTimeout(function(){if(busy)stop()},recOn?2500:600);return}requestAnimationFrame(tick)}
 function mime(){return ['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=h264,opus','video/webm;codecs=vp9,opus','video/webm'].find(function(m){return MediaRecorder.isTypeSupported(m)})||''}
 async function begin(rec){if(busy)return;busy=true;pos=0;paused=false;zr();draw();$('set').hidden=true;$('try').hidden=true;$('rec').classList.add('on');$('fr').classList.add('on');$('cnt').hidden=false;
  try{lock=await navigator.wakeLock.request('screen')}catch(e){}
@@ -55,7 +61,7 @@ async function begin(rec){if(busy)return;busy=true;pos=0;paused=false;zr();draw(
  run=true;last=performance.now();requestAnimationFrame(tick)}
 function stop(){run=false;busy=false;$('tm').hidden=true;$('set').hidden=false;$('try').hidden=false;$('rec').classList.remove('on');$('fr').classList.remove('on');if(lock){lock.release();lock=null}pos=0;zr();draw();if(recOn&&mr&&mr.state!='inactive')mr.stop();recOn=false}
 function done(){var ty=(mr.mimeType||'video/webm').split(';')[0];blob=new Blob(chunks,{type:ty});var d=new Date(),z=function(n){return ('0'+n).slice(-2)};name='miki-'+z(d.getHours())+z(d.getMinutes())+z(d.getSeconds())+(ty=='video/mp4'?'.mp4':'.webm');if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('play').src=url;var s=stream.getVideoTracks()[0].getSettings();$('info').textContent=(blob.size/1048576).toFixed(0)+' מגה, '+Math.min(s.width,s.height)+'×'+Math.max(s.width,s.height);show(true)}
-function show(r){$('rev').hidden=!r;$('ctl').hidden=r;$('fr').hidden=r;$('win').hidden=r;if(!r){$('play').pause();draw()}}
+function show(r){$('rev').hidden=!r;$('ctl').hidden=r;$('fr').hidden=r;$('win').hidden=r;if(!r){$('play').pause();build();draw()}}
 $('go').onclick=async function(){$('msg').textContent='';try{document.documentElement.requestFullscreen().catch(function(){})}catch(e){}try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}},audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}});$('cam').srcObject=stream;$('start').hidden=true;$('ctl').hidden=false;$('win').hidden=false;$('fr').hidden=false;frame();ui()}catch(e){$('msg').textContent=e.name=='NotAllowedError'?'המצלמה חסומה. צריך לאשר לדף גישה למצלמה ולמיקרופון, ואז ללחוץ שוב.':'המצלמה לא נפתחה ('+e.name+'). סגור אפליקציות שמשתמשות במצלמה ונסה שוב.'}};
 $('rec').onclick=function(){busy?stop():begin(true)};$('try').onclick=function(){begin(false)};
 $('win').onclick=function(){if(run)paused=!paused};
