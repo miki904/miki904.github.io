@@ -118,6 +118,18 @@ section{padding-block:72px}
 .more{margin-top:32px;padding:24px 28px;background:var(--accent-dim);border-radius:6px}
 .more h2{font-size:20px;margin-bottom:8px}
 .more ul{margin:0;padding-inline-start:20px;color:var(--ink2);font-size:16px}
+.shu{margin-top:56px;padding:0;scroll-margin-top:90px;outline:none}
+.shu h2{font-size:clamp(24px,3vw,32px);font-weight:800;color:var(--navy)}
+.shu .tip{display:inline-block;margin:12px 0 0;padding:6px 14px;background:var(--accent-dim);color:var(--ink);font-size:18px;font-weight:700;border-radius:6px}
+.shu .sub{max-width:46em;margin:12px 0 0;color:var(--ink2)}
+.shu h3{margin:32px 0 6px;font-size:19px;font-weight:700;color:var(--accent)}
+.shu ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+.shu li{display:grid;grid-template-columns:9.5em 1fr;gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line-s);min-width:0}
+.shu li b{font-size:20px;font-weight:800;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums}
+.shu li span{font-size:16px;color:var(--ink2);line-height:1.5;min-width:0}
+.jump{margin-top:14px;padding:6px 0;background:none;border:0;font:inherit;font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:900px){.shu ul{grid-template-columns:1fr}}
+@media(max-width:520px){.shu li{grid-template-columns:7.6em 1fr;gap:10px}.shu li b{font-size:18px}}
 .cl-h{font-size:20px;font-weight:700;margin:44px 0 14px}
 /* clients */
 .clients{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
@@ -229,7 +241,7 @@ footer{background:var(--hero);color:var(--hero-ink2);font-size:15px;padding-bloc
 </div></section>
 
 <section data-view="projects"><div class="wrap">
-  <div class="sec-head"><h1>מהשוק הסיטונאי ועד המגדלים בשרונה</h1><p>פרויקטים שבהם עסק מיקי הימלפרב במהלך שנות עבודתו, לרבות כשותף במשרד גרינברג אולפינר.</p></div>
+  <div class="sec-head"><h1>מהשוק הסיטונאי ועד המגדלים בשרונה</h1><p>פרויקטים שבהם עסק מיקי הימלפרב במהלך שנות עבודתו, לרבות כשותף במשרד גרינברג אולפינר.</p><button type="button" class="jump">למבחר שומות מקרקעין</button></div>
   <div class="card feat"><div class="im"><img src="bsr-city.jpg" alt="בסר סיטי בפתח תקווה, הדמיית לילה של ארבעת המגדלים" loading="lazy"></div><div class="proj"><div class="where">פתח תקווה · ז'בוטינסקי ורבין</div><h2>בסר סיטי</h2><div class="figs"><div class="fig"><b>כ-150,400</b> <span>מ"ר ברוטו משרדים ב-4 מגדלים בני 28 קומות, כ-37,600 מ"ר ברוטו בכל מגדל</span></div><div class="fig"><b>כ-25,300</b> <span>מ"ר מסחר ב-3 קומות, כולל קומה מינוס 1 ומסחר עליון</span></div><div class="fig"><b>כ-97,000</b> <span>מ"ר מרתפים</span></div></div><p class="note">כולל כ-5,000 מ"ר שטחים עיליים לשימוש ציבורי, ועוד כ-3,000 מ"ר במרתף.</p><div class="role">דוחות אפס ושומות מקרקעין</div></div></div>
   <div class="card feat rev"><div class="im"><img src="up-town.jpg" alt="UP TOWN בבת ים, מגדל המגורים והמגדל המעורב" loading="lazy"></div><div class="proj"><div class="where">בת ים · ניסנבוים 37</div><h2>UP TOWN</h2><div class="figs"><div class="fig"><b>מעל 100,000</b> <span>מ"ר</span></div><div class="fig"><b>262</b> <span>יח"ד: 184 במגדל מגורים בן 47 קומות, ו-78 במגדל מעורב בן 28 קומות</span></div><div class="fig"><b>כ-19,000</b> <span>מ"ר ברוטו משרדים בקומות התחתונות של המגדל המעורב</span></div><div class="fig"><b>כ-13,000</b> <span>מ"ר ברוטו מסחר ב-3 קומות</span></div><div class="fig"><b>כ-38,000</b> <span>מ"ר מרתף חניה ואחסנה ב-6 מפלסים</span></div></div><p class="note">כולל כ-800 מ"ר שטחים לשימוש ציבורי.</p><div class="role">דוחות אפס</div></div></div>
   <div class="card feat tall"><div class="im"><img src="duo.jpg" alt="מתחם סומייל דרום, מגדלי DUO בתל אביב, הדמיית לילה" style="object-position:center 4%" loading="lazy"></div><div class="proj"><div class="where">תל אביב · אבן גבירול וארלוזורוב</div><h2>מתחם סומייל דרום, מגדלי DUO</h2><div class="figs"><div class="fig"><b>668</b> <span>יח"ד ב-2 מגדלי מגורים בני 50 קומות, מעל קומת קרקע וקומת ביניים</span></div><div class="fig"><b>כ-11,600</b> <span>מ"ר מסחר לשיווק</span></div><div class="fig"><b>כ-46,300</b> <span>מ"ר ברוטו במרתף משותף בן 5 מפלסים ומפלס ביניים, כולל שטחי מסחר בקומה העילית וכ-1,150 מקומות חניה</span></div></div><p class="note">כולל מבנים לשימוש העירייה, כ-1,900 מ"ר עיקרי ושירות.</p><div class="role">דוחות אפס ושומות לשעבוד</div></div></div>
@@ -248,6 +260,57 @@ footer{background:var(--hero);color:var(--hero-ink2);font-size:15px;padding-bloc
     <li>מרכזים לוגיסטיים בחולון, מודיעין, נתניה, פתח תקווה, עפולה, רמלה וחבל מודיעין.</li>
     <li>עשרות פרויקטים של הריסה ובנייה מחדש לפי תמ"א 38.</li>
   </ul></div>
+  <section class="shu" id="shumot" aria-labelledby="shu-h" tabindex="-1">
+    <h2 id="shu-h">שומות מקרקעין</h2>
+    <p class="tip">מבחר דוגמאות בלבד, על קצה המזלג.</p>
+    <p class="sub">מתוך שומות שנערכו במהלך שנות עבודתו של מיקי הימלפרב, לרבות כשותף במשרד גרינברג אולפינר, לבטוחה בנקאית, לדוחות כספיים ולצרכים נוספים.</p>
+    <h3>משרדים ומסחר</h3>
+    <ul>
+      <li><b>כ-5,200 מ"ר</b><span>ארבע קומות משרדים בבסר סיטי, פתח תקווה.</span></li>
+      <li><b>כ-4,600 מ"ר</b><span>מסחר ומשרדים בשני בניינים ברחוב המסגר, תל אביב.</span></li>
+      <li><b>כ-4,000 מ"ר</b><span>בניין משרדים שלם ברחוב אנילביץ', תל אביב.</span></li>
+      <li><b>כ-2,700 מ"ר</b><span>שטחי המשרדים במגדלי הצעירים, תל אביב.</span></li>
+      <li><b>כ-1,700 מ"ר</b><span>משרדים בפרויקט UP TOWN, בת ים.</span></li>
+      <li><b>כ-1,200 מ"ר</b><span>שטחי המסחר, וכן משרדים, במגדל הורד, גבעתיים.</span></li>
+      <li><b>בניין שלם</b><span>בית לסין, בניין מסחר ומשרדים, תל אביב.</span></li>
+      <li><b>כ-250 מ"ר</b><span>חנות בכיכר גבעון, תל אביב.</span></li>
+    </ul>
+    <h3>לוגיסטיקה, תעשייה ותעסוקה</h3>
+    <ul>
+      <li><b>כ-109,000 מ"ר</b><span>בניין משרדים, מעבדות, מרפאות ומסחר, תל השומר.</span></li>
+      <li><b>כ-47,000 מ"ר</b><span>מרכז מסחרי ומגדל משרדים, פתח תקווה.</span></li>
+      <li><b>27 מגה-ואט</b><span>מגרש להקמת חוות שרתים, רמת נגב.</span></li>
+      <li><b>כ-27,300 מ"ר</b><span>מרכז לוגיסטי ומבנה מסחרי, מודיעין.</span></li>
+      <li><b>כ-6,900 מ"ר</b><span>מרכז לוגיסטי, פארק תעשיות כנות.</span></li>
+      <li><b>כ-19 דונם</b><span>מרכז לוגיסטי ובניין תעסוקה, נתניה.</span></li>
+      <li><b>5 קומות</b><span>קרקע לבניין משרדים ומסחר, פארק המדע, נס ציונה.</span></li>
+      <li><b>מרכז מסחרי</b><span>קרקע למרכז המסחרי שופ טיים, פתח תקווה.</span></li>
+    </ul>
+    <h3>מלונאות</h3>
+    <ul>
+      <li><b>219 סוויטות</b><span>קרקע למלון סוויטות, מרינה הרצליה.</span></li>
+      <li><b>119 חדרי מלון</b><span>קרקע למלון, ל-50 יח"ד ולמסחר, הרברט סמואל, תל אביב.</span></li>
+      <li><b>כ-4.5 דונם</b><span>קרקע למלונאות, למגורים ולמסחר, הטיילת, אשדוד.</span></li>
+    </ul>
+    <h3>בנייני מגורים ומבנים מיוחדים</h3>
+    <ul>
+      <li><b>46 יח"ד</b><span>בניין מגורים שלם, פתח תקווה.</span></li>
+      <li><b>37 יח"ד</b><span>דירות ושטחי מסחר, אלנבי 103, תל אביב.</span></li>
+      <li><b>30 יח"ד</b><span>דירות להשכרה ושטחי מסחר, אשדוד.</span></li>
+      <li><b>28 יח"ד</b><span>בניין לשימור למגורים ולמסחר, שינקין 19, תל אביב.</span></li>
+      <li><b>כ-1,200 מ"ר</b><span>חלקים מבניין לשימור בשטח זה, אלנבי 78, תל אביב.</span></li>
+      <li><b>כ-1,000 מ"ר</b><span>בניין מועדון התיאטרון, יפו.</span></li>
+    </ul>
+    <h3>קרקע למגורים ולשימושים מעורבים</h3>
+    <ul>
+      <li><b>493 יח"ד</b><span>דרום תל השומר, רמת גן.</span></li>
+      <li><b>198 יח"ד</b><span>סומייל צפון, תל אביב, כולל מגדל של 50 קומות.</span></li>
+      <li><b>כ-18 דונם</b><span>שמונה מגרשים ברובע המיוחד, אשדוד.</span></li>
+      <li><b>כ-9 דונם</b><span>רובע הקריה, אשדוד.</span></li>
+      <li><b>15 קומות</b><span>בניין למסחר, לתעסוקה ולמגורים, הרצליה פיתוח.</span></li>
+      <li><b>45 יח"ד</b><span>רחוב הושע, תל אביב.</span></li>
+    </ul>
+  </section>
   <h2 class="cl-h">ניסיון עבודה עם החברות המובילות במשק, לצד יזמי בוטיק</h2>
   <ul class="clients"><li>בסר</li><li>אפריקה ישראל</li><li>אלקטרה</li><li>אשטרום</li><li>חג'ג'</li><li>שפיר</li><li>מנרב</li><li>גינדי</li><li>לוזון</li><li>קבוצת יצחקי</li><li>אביב מליסרון</li><li>אביסרור משה ובניו</li><li>מצלאוי</li></ul>
 </div></section>
@@ -317,7 +380,7 @@ footer{background:var(--hero);color:var(--hero-ink2);font-size:15px;padding-bloc
 </div></section>
 
 <section data-view="accessibility" class="acc"><div class="wrap">
-  <div class="sec-head"><h1>הצהרת נגישות</h1><p>נוסח טיוטה לעיון, טרם אושר לפרסום.</p></div>
+  <div class="sec-head"><h1>הצהרת נגישות</h1></div>
   <p style="margin:0">עודכן לאחרונה: 22 בדצמבר 2026.</p>
   <h2>מחויבות לנגישות</h2>
   <p>מיקי הימלפרב, כלכלה ושמאות מקרקעין, רואה חשיבות בכך שהאתר יהיה נגיש לכלל הגולשים, ובהם אנשים עם מוגבלות. האתר נבנה מתוך מאמץ להתאים אותו להוראות תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות) ולתקן הישראלי ת"י 5568, המבוסס על הנחיות WCAG 2.0 ברמה AA.</p>
@@ -364,6 +427,7 @@ function route(){
   top0(first?0:y); first=false;
 }
 window.addEventListener('hashchange',route);route();
+document.querySelector('.jump').addEventListener('click',function(){var s=document.getElementById('shumot');s.focus({preventScroll:true});s.scrollIntoView({behavior:'instant'})});
 document.querySelectorAll('.copy').forEach(function(b){
   b.addEventListener('click',function(){
     var el=document.getElementById(b.dataset.t),txt=el.textContent;
