@@ -1,3 +1,5 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>קורס דוחות אפס | מיקי הימלפרב</title>
 <meta property="og:title" content="קורס דוחות אפס ובדיקות כדאיות כלכלית | מיקי הימלפרב">
 <meta property="og:description" content="איך להכין דוח אפס כפי שהבנק מצפה לקבל — החל מניתוח המגרש, הסביבה, השוק והזכויות, דרך תכנון הפרויקט, התקציב והמימון ועד לאומדן הכדאיות הכלכלית של הפרויקט.">
@@ -788,11 +790,14 @@ section { padding: 80px 40px; }
 @media (min-width: 721px) { .reg-form { margin-top: 43px; } }
 @media (max-width: 720px) {
   nav { padding: 0 20px; }
-  .nav-links { display: none; }
-  .hero { padding: 64px 20px 56px; }
+  .nav-links li:not(:last-child) { display: none; }
+  .nav-links a { font-size: 1.05rem; height: 44px; }
+  .nav-brand-name { font-size: 1.45rem; }
+  .nav-brand-tag { font-size: 0.9rem; }
+  .hero { height: auto; padding: 36px 20px 44px; }
   .hero-stats { flex-direction: column; gap: 0; border: none; }
   .hero-stat { border: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
-  section { padding: 56px 20px; }
+  section { padding: 56px 20px; scroll-margin-top: 40px; }
   .lecturer-layout { grid-template-columns: 1fr; }
   .lecturer-photo { width: 100%; max-width: 240px; }
   .lecturer-video-wrap { width: 100%; max-width: 240px; }
