@@ -102,8 +102,8 @@ section{padding-block:72px}
 .fig{display:contents}
 .fig b{font-size:30px;font-weight:800;color:var(--navy);line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fig span{font-size:16px;color:var(--ink2);line-height:1.45;min-width:0}
-.fig b .ar{font-size:inherit;color:inherit;line-height:inherit}.fig s{font-weight:500;color:var(--ink3)}
-.figs .plus{grid-column:1/-1;font-size:18px;font-weight:700;color:var(--navy)}
+.fig b .ar{font-size:inherit;color:inherit;line-height:inherit}.fig s{position:relative;text-decoration:none;font-weight:700;color:var(--ink2)}.fig s::after{content:"";position:absolute;inset:0 -3px;background:linear-gradient(to top right,transparent calc(50% - 1.5px),#c62828 calc(50% - 1.5px),#c62828 calc(50% + 1.5px),transparent calc(50% + 1.5px))}
+.figs .plus{grid-column:1/-1;font-size:30px;font-weight:800;line-height:1.15;color:var(--navy)}
 .note{font-size:15px;color:var(--ink2);margin:12px 0 0;line-height:1.55}
 .role{margin-top:auto;font-size:16px;font-weight:700;color:var(--ink)}
 .role::before{content:"";display:block;border-top:1px solid var(--line);margin-block:18px 12px}
@@ -114,19 +114,19 @@ section{padding-block:72px}
 .feat.rev .im{order:2}
 @media(min-width:761px){.feat.tall{min-height:430px}.feat.port{grid-template-columns:1.7fr 1fr;min-height:520px}.feat.port:not(.rev){grid-template-columns:1fr 1.7fr;min-height:440px}}
 .wide{padding:0;margin-bottom:20px}
-@media(max-width:760px){.feat,.feat.rev{grid-template-columns:1fr;min-height:0}.feat.rev .im{order:0}.feat .im{aspect-ratio:4/3}.feat.port .im{aspect-ratio:4/5}.proj{padding:20px 18px}.proj h2{font-size:23px}.fig b{font-size:26px}}
+@media(max-width:760px){.feat,.feat.rev{grid-template-columns:1fr;min-height:0}.feat.rev .im{order:0}.feat .im{aspect-ratio:4/3}.feat.port .im{aspect-ratio:4/5}.proj{padding:20px 18px}.proj h2{font-size:23px}.fig b,.figs .plus{font-size:26px}}
 .more{margin-top:32px;padding:24px 28px;background:var(--accent-dim);border-radius:6px}
 .more h2{font-size:20px;margin-bottom:8px}
 .more ul{margin:0;padding-inline-start:20px;color:var(--ink2);font-size:16px}
 .shu{margin-top:56px;padding:0;scroll-margin-top:90px;outline:none}
 .shu h2{font-size:clamp(24px,3vw,32px);font-weight:800;color:var(--navy)}
-.shu .tip{display:inline-block;margin:12px 0 0;padding:6px 14px;background:var(--accent-dim);color:var(--ink);font-size:18px;font-weight:700;border-radius:6px}
 .shu .sub{max-width:46em;margin:12px 0 0;color:var(--ink2)}
 .shu h3{margin:32px 0 6px;font-size:19px;font-weight:700;color:var(--accent)}
 .shu ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
 .shu li{display:grid;grid-template-columns:9.5em 1fr;gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line-s);min-width:0}
 .shu li b{font-size:20px;font-weight:800;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums}
-.shu li span{font-size:16px;color:var(--ink2);line-height:1.5;min-width:0}
+.shu li strong{display:block;font-size:17px;font-weight:700;color:var(--ink);line-height:1.4}
+.shu li span{display:block;font-size:16px;color:var(--ink2);line-height:1.5;min-width:0}
 .jump{margin-top:14px;padding:6px 0;background:none;border:0;font:inherit;font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media(max-width:900px){.shu ul{grid-template-columns:1fr}}
 @media(max-width:520px){.shu li{grid-template-columns:7.6em 1fr;gap:10px}.shu li b{font-size:18px}}
@@ -196,7 +196,7 @@ footer{background:var(--hero);color:var(--hero-ink2);font-size:15px;padding-bloc
     <li><a href="#services">תחומי התמחות</a></li>
     <li><a href="#projects">פרויקטים</a></li>
     <li><a href="#about">צוות המשרד</a></li>
-    <li><a href="#course">קורס דוחות אפס</a></li>
+    <li><a href="https://m-himmelfarb.com" target="_blank" rel="noopener">קורס דוחות אפס</a></li>
     <li><a href="#contact">צור קשר</a></li>
   </ul>
   <a class="logo" href="#home"><picture><source media="(max-width:1160px)" srcset="logo-short.png"><img src="logo-top.png" width="1137" height="123" alt="מיקי הימלפרב, כלכלה ושמאות מקרקעין, לעמוד הבית"></picture></a>
@@ -236,83 +236,85 @@ footer{background:var(--hero);color:var(--hero-ink2);font-size:15px;padding-bloc
     <div><h2>קבוצות רכישה</h2><p>דוחות אפס, בדיקות כדאיות כלכלית וליווי פיננסי לקבוצות רכישה ולקבוצות של בעלי קרקע.</p></div>
     <div><h2>פרויקטים מורכבים</h2><p>ניתוח פרויקטים רחבי היקף בעלי מורכבות הנדסית, משפטית ותכנונית.</p></div>
     <div><h2>חדלות פירעון</h2><p>ליווי כלכלי ושמאי בהליכי חדלות פירעון, חילוץ פרויקטים שנעצרו בעקבות חדלות הפירעון, עבודה מול נאמן, מפרק וכדומה.</p></div>
-    <div><h2>הדרכה והכשרה</h2><p>הכשרה מקצועית בתחום דוחות האפס ובדיקות הכדאיות הכלכלית: מייסד ומרצה של קורס דוחות אפס ובדיקות כדאיות כלכלית, ומרצה בקורס דוחות האפס של לשכת שמאי המקרקעין בישראל. לצד זאת, הכשרה וליווי של מתמחים ושמאים צעירים. <a href="#course">לפרטים על הקורס</a>.</p></div>
+    <div><h2>הדרכה והכשרה</h2><p>הכשרה מקצועית בתחום דוחות האפס ובדיקות הכדאיות הכלכלית: מייסד ומרצה של קורס דוחות אפס ובדיקות כדאיות כלכלית, ומרצה בקורס דוחות האפס של לשכת שמאי המקרקעין בישראל. לצד זאת, הכשרה וליווי של מתמחים ושמאים צעירים. <a href="https://m-himmelfarb.com" target="_blank" rel="noopener">לפרטים על הקורס</a>.</p></div>
   </div>
 </div></section>
 
 <section data-view="projects"><div class="wrap">
-  <div class="sec-head"><h1>מהשוק הסיטונאי ועד המגדלים בשרונה</h1><p>פרויקטים שבהם עסק מיקי הימלפרב במהלך שנות עבודתו, לרבות כשותף במשרד גרינברג אולפינר.</p><button type="button" class="jump">למבחר שומות מקרקעין</button></div>
-  <div class="card feat"><div class="im"><img src="bsr-city.jpg" alt="בסר סיטי בפתח תקווה, הדמיית לילה של ארבעת המגדלים" loading="lazy"></div><div class="proj"><div class="where">פתח תקווה · ז'בוטינסקי ורבין</div><h2>בסר סיטי</h2><div class="figs"><div class="fig"><b>כ-150,400</b> <span>מ"ר ברוטו משרדים ב-4 מגדלים בני 28 קומות, כ-37,600 מ"ר ברוטו בכל מגדל</span></div><div class="fig"><b>כ-25,300</b> <span>מ"ר מסחר ב-3 קומות, כולל קומה מינוס 1 ומסחר עליון</span></div><div class="fig"><b>כ-97,000</b> <span>מ"ר מרתפים</span></div></div><p class="note">כולל כ-5,000 מ"ר שטחים עיליים לשימוש ציבורי, ועוד כ-3,000 מ"ר במרתף.</p><div class="role">דוחות אפס ושומות מקרקעין</div></div></div>
+  <div class="sec-head"><h1>מהשוק הסיטונאי ועד המגדלים בשרונה</h1><p>פרויקטים שבהם עסק מיקי הימלפרב במהלך שנות עבודתו, לרבות כשותף במשרד גרינברג אולפינר.</p><button type="button" class="jump">לשומות מקרקעין לדוגמה</button></div>
+  <div class="card feat"><div class="im"><img src="bsr-city.jpg" alt="בסר סיטי בפתח תקווה, הדמיית לילה של ארבעת המגדלים" loading="lazy"></div><div class="proj"><div class="where">פתח תקווה · ז'בוטינסקי ורבין</div><h2>בסר סיטי</h2><div class="figs"><div class="fig"><b>כ-150,400</b> <span>מ"ר ברוטו משרדים ב-4 מגדלים בני 28 קומות, כ-37,600 מ"ר ברוטו בכל מגדל</span></div><div class="fig"><b>כ-25,300</b> <span>מ"ר מסחר לשיווק ב-3 קומות, כולל קומה מינוס 1 ומסחר עליון</span></div><div class="fig"><b>כ-97,000</b> <span>מ"ר מרתפים</span></div></div><p class="note">כולל כ-5,000 מ"ר שטחים עיליים לשימוש ציבורי, ועוד כ-3,000 מ"ר במרתף.</p><div class="role">דוחות אפס ושומות מקרקעין</div></div></div>
   <div class="card feat rev"><div class="im"><img src="up-town.jpg" alt="UP TOWN בבת ים, מגדל המגורים והמגדל המעורב" loading="lazy"></div><div class="proj"><div class="where">בת ים · ניסנבוים 37</div><h2>UP TOWN</h2><div class="figs"><div class="fig"><b>מעל 100,000</b> <span>מ"ר</span></div><div class="fig"><b>262</b> <span>יח"ד: 184 במגדל מגורים בן 47 קומות, ו-78 במגדל מעורב בן 28 קומות</span></div><div class="fig"><b>כ-19,000</b> <span>מ"ר ברוטו משרדים בקומות התחתונות של המגדל המעורב</span></div><div class="fig"><b>כ-13,000</b> <span>מ"ר ברוטו מסחר ב-3 קומות</span></div><div class="fig"><b>כ-38,000</b> <span>מ"ר מרתף חניה ואחסנה ב-6 מפלסים</span></div></div><p class="note">כולל כ-800 מ"ר שטחים לשימוש ציבורי.</p><div class="role">דוחות אפס</div></div></div>
   <div class="card feat tall"><div class="im"><img src="duo.jpg" alt="מתחם סומייל דרום, מגדלי DUO בתל אביב, הדמיית לילה" style="object-position:center 4%" loading="lazy"></div><div class="proj"><div class="where">תל אביב · אבן גבירול וארלוזורוב</div><h2>מתחם סומייל דרום, מגדלי DUO</h2><div class="figs"><div class="fig"><b>668</b> <span>יח"ד ב-2 מגדלי מגורים בני 50 קומות, מעל קומת קרקע וקומת ביניים</span></div><div class="fig"><b>כ-11,600</b> <span>מ"ר מסחר לשיווק</span></div><div class="fig"><b>כ-46,300</b> <span>מ"ר ברוטו במרתף משותף בן 5 מפלסים ומפלס ביניים, כולל שטחי מסחר בקומה העילית וכ-1,150 מקומות חניה</span></div></div><p class="note">כולל מבנים לשימוש העירייה, כ-1,900 מ"ר עיקרי ושירות.</p><div class="role">דוחות אפס ושומות לשעבוד</div></div></div>
-  <div class="card feat rev"><div class="im"><img src="muza.jpg" alt="פרויקט מוזה, סמינר הקיבוצים בתל אביב, שלושה מגדלים בשקיעה" loading="lazy"></div><div class="proj"><div class="where">תל אביב · נמיר ורוקח</div><h2>פרויקט מוזה (סמינר הקיבוצים)</h2><div class="figs"><div class="fig"><b>450</b> <span>יח"ד ב-3 מגדלים בני 35 קומות ובבנייה מרקמית</span></div><div class="fig"><b>כ-27,000</b> <span>מ"ר עיליים בקמפוס החדש לסמינר הקיבוצים, ועוד כ-14,000 מ"ר תת-קרקעיים, על 12 דונם</span></div></div><p class="note">כולל בריכה, מרכז ספורט ושטחים ציבוריים שיימסרו לעיריית תל אביב.</p><div class="role">כל דוחות האפס</div></div></div>
+  <div class="card feat rev"><div class="im"><img src="muza.jpg" alt="פרויקט מוזה, סמינר הקיבוצים בתל אביב, שלושה מגדלים בשקיעה" loading="lazy"></div><div class="proj"><div class="where">תל אביב · נמיר ורוקח</div><h2>פרויקט מוזה (סמינר הקיבוצים)</h2><div class="figs"><div class="fig"><b>450</b> <span>יח"ד ב-3 מגדלים בני 35 קומות ובבנייה מרקמית</span></div><div class="plus">קמפוס חדש</div><div class="fig"><b>כ-27,000</b> <span>מ"ר עיליים לסמינר הקיבוצים, ועוד כ-14,000 מ"ר תת-קרקעיים, על 12 דונם</span></div></div><p class="note">כולל בריכה, מרכז ספורט ושטחים ציבוריים שיימסרו לעיריית תל אביב.</p><div class="role">כל דוחות האפס</div></div></div>
   <div class="card feat"><div class="im"><img src="shuk.jpg" alt="פרויקט השוק הסיטונאי בתל אביב, בנייני מגורים" loading="lazy"></div><div class="proj"><div class="where">תל אביב · החשמונאים וקרליבך</div><h2>פרויקט השוק הסיטונאי</h2><div class="figs"><div class="fig"><b><bdi class="num">700+</bdi></b> <span>יח"ד ב-12 בנייני מגורים</span></div><div class="plus">קניון TLV</div></div><div class="role">כל דוחות האפס והליווי הפיננסי</div></div></div>
   <div class="card feat rev"><div class="im"><img style="object-position:center top" src="mahrozet.jpg" alt="פינוי-בינוי המחרוזת ביפו, הדמיית הפרויקט" loading="lazy"></div><div class="proj"><div class="where">יפו · המחרוזת ושדרות ירושלים</div><h2>פינוי-בינוי המחרוזת</h2><div class="figs"><div class="fig"><b><span class="sr">700 במקום 270</span><span aria-hidden="true" class="ar"><s>270</s> ← 700</span></b> <span>יח"ד</span></div></div><p class="note">תב"ע אושרה למתן תוקף: פברואר 2025.</p><div class="role">חוות דעת לפי תקן 21 וטבלאות הקצאה ואיזון</div></div></div>
-  <div class="card feat"><div class="im"><img src="sharona.jpg" alt="בסר שרונה בתל אביב, שלושה מגדלים בשעת דמדומים" loading="lazy"></div><div class="proj"><div class="where">תל אביב · שרונה, רח' ארניה</div><h2>בסר שרונה</h2><div class="figs"><div class="fig"><b>420</b> <span>יח"ד ב-3 מגדלים בני עד 39 קומות</span></div><div class="fig"><b>5</b> <span>קומות משרדים ומסחר, מתחת למגדלי המגורים</span></div><div class="fig"><b>3</b> <span>בניינים לשימור</span></div></div><p class="note">בלב פארק שרונה, במרחק הליכה ממרכזי התרבות והמסחר של העיר.</p><div class="role">דוחות אפס עבור קבוצת הרכישה</div></div></div>
+  <div class="card feat"><div class="im"><img src="sharona.jpg" alt="בסר שרונה בתל אביב, שלושה מגדלים בשעת דמדומים" loading="lazy"></div><div class="proj"><div class="where">תל אביב · שרונה, רח' ארניה</div><h2>בסר שרונה</h2><div class="figs"><div class="fig"><b>420</b> <span>יח"ד ב-3 מגדלים בני 39 קומות</span></div><div class="fig"><b>5</b> <span>קומות משרדים ומסחר, מתחת למגדלי המגורים</span></div><div class="fig"><b>3</b> <span>בניינים לשימור</span></div></div><p class="note">בלב פארק שרונה, במרחק הליכה ממרכזי התרבות והמסחר של העיר.</p><div class="role">דוחות אפס עבור קבוצת הרכישה</div></div></div>
   <div class="card feat rev tall"><div class="im"><img style="object-position:center top" src="mahane.jpg" alt="בסר במחנה יהודה בירושלים, שני מגדלי מגורים" loading="lazy"></div><div class="proj"><div class="where">ירושלים · מחנה יהודה</div><h2>בסר מחנה יהודה</h2><div class="figs"><div class="fig"><b>308</b> <span>יח"ד ב-2 מגדלי יוקרה בני 29 קומות</span></div><div class="fig"><b>2</b> <span>מלונות במתחם: מלון עסקים ומלון בוטיק</span></div><div class="plus">בניינים לשימור</div></div><p class="note">בלב ירושלים, מעל שוק מחנה יהודה, בסמוך לתחנת הרכבת הקלה ובמרחק הליכה מהעיר העתיקה.</p><div class="role">דוחות אפס</div></div></div>
   <div class="card feat"><div class="im"><img src="aviv.jpg" alt="פינוי-בינוי אביב בגבעתיים, הדמיית הפרויקט" style="object-position:center 45%" loading="lazy"></div><div class="proj"><div class="where">גבעתיים · הסתדרות-המאבק</div><h2>פינוי-בינוי אביב בגבעתיים</h2><div class="figs"><div class="fig"><b><span class="sr">921 במקום 311</span><span aria-hidden="true" class="ar"><s>311</s> ← 921</span></b> <span>יח"ד, ב-7 מגדלים</span></div></div><p class="note">ההדמיה מציגה את כלל התוכנית.</p><div class="role">דוחות אפס ל-5 מתחמים: ג', ד', ה', יא', יב'</div></div></div>
   <div class="card feat rev port"><div class="im"><img src="shauli.jpg" alt="פינוי-בינוי הרב שאולי באשדוד, הדמיית המגדל על רקע הים" loading="lazy"></div><div class="proj"><div class="where">אשדוד · רובע ד', הרב שאולי והרצל</div><h2>פינוי-בינוי הרב שאולי</h2><div class="figs"><div class="fig"><b><span class="sr">212 במקום 40</span><span aria-hidden="true" class="ar"><s>40</s> ← 212</span></b> <span>יח"ד, לאחר הריסת 5 בניינים ותיקים</span></div><div class="fig"><b>36</b> <span>קומות במגדל המגורים, ולצידו 2 בנייני מגורים בני 6 קומות, כולל קומת הקרקע</span></div><div class="fig"><b>6</b> <span>קומות בבניין תעסוקה, הכולל גם מסחר ושטחי ציבור</span></div><div class="fig"><b>4</b> <span>מפלסי מרתף חניה מתחת לכל הפרויקט</span></div></div><p class="note">תב"ע אושרה למתן תוקף: נובמבר 2025.</p><div class="role">הכנת שומות לפי תקן 21 וטבלאות הקצאה ואיזון</div></div></div>
   <div class="card feat port"><div class="im"><img src="lessin.jpg" alt="בית לסין בתל אביב, מגדל המגורים ולצידו בניין המסחר והמשרדים" style="object-position:center 60%" loading="lazy"></div><div class="proj"><div class="where">תל אביב · ויצמן פינת זיכרון יעקב</div><h2>בית לסין</h2><div class="figs"><div class="fig"><b>58</b> <span>יח"ד במגדל יוקרה בן 25 קומות</span></div></div><p class="note">המגדל נמצא לצד בניין בית לסין הקיים, המשמש למסחר ולמשרדים.</p><div class="role">דוחות אפס למגדל המגורים ושומות מקרקעין לבניין המסחר והמשרדים</div></div></div>
   <div class="card feat rev port"><div class="im"><img src="alon.jpg" alt="מגדלי אלון בתל אביב, שני מגדלי המשרדים אלון 1 ואלון 2" loading="lazy"></div><div class="proj"><div class="where">תל אביב · יגאל אלון</div><h2>מגדלי אלון</h2><div class="figs"><div class="fig"><b>כ-200,000</b> <span>מ"ר משרדים ומסחר</span></div><div class="fig"><b>2</b> <span>מגדלי משרדים בני 40 קומות</span></div><div class="fig"><b>כ-2,200</b> <span>מקומות חניה ב-6 קומות מרתף</span></div></div><div class="role">דוחות אפס וליווי פיננסי</div></div></div>
-  <div class="card feat"><div class="im"><img src="park-hayam.jpg" alt="שכונת פארק הים בבת ים במבט מלמעלה, הדמיה של תוכנית השכונה ליד חוף הים" loading="lazy"></div><div class="proj"><div class="where">בת ים · דרום מערב העיר</div><h2>שכונת פארק הים</h2><div class="figs"><div class="fig"><b>מעל 1,400</b> <span>יח"ד ב-16 מגדלי מגורים</span></div><div class="fig"><b>39</b> <span>קומות במגדל משרדים, לצד שטחי מסחר ומבני ציבור</span></div></div><p class="note">בין היזמים: אלקטרה מגורים, צרפתי שמעון, אביסרור משה ובניו וקבוצות רכישה שהמארגנים שלהן נקלעו לחדלות פירעון.</p><div class="role">דוחות אפס ושומות מקרקעין ל-10 פרויקטים בשכונה</div></div></div>
+  <div class="card feat"><div class="im"><img src="park-hayam.jpg" alt="שכונת פארק הים בבת ים במבט מלמעלה, הדמיה של תוכנית השכונה ליד חוף הים" loading="lazy"></div><div class="proj"><div class="where">בת ים · דרום מערב העיר</div><h2>שכונת פארק הים</h2><div class="figs"><div class="fig"><b>מעל 1,400</b> <span>יח"ד ב-16 מגדלי מגורים</span></div></div><p class="note">בשכונה גם מגדל משרדים, שטחי מסחר ומבני ציבור.</p><p class="note">בין היזמים: אלקטרה מגורים, צרפתי שמעון, אביסרור משה ובניו וקבוצות רכישה שהמארגנים שלהן נקלעו לחדלות פירעון.</p><div class="role">דוחות אפס ושומות מקרקעין ל-10 פרויקטים בשכונה</div></div></div>
   <div class="more"><h2>ועוד</h2><ul>
     <li>מלונאות בהרצליה, בת ים, אשקלון, אשדוד וים המלח.</li>
     <li>מרכזים לוגיסטיים בחולון, מודיעין, נתניה, פתח תקווה, עפולה, רמלה וחבל מודיעין.</li>
     <li>עשרות פרויקטים של הריסה ובנייה מחדש לפי תמ"א 38.</li>
   </ul></div>
   <section class="shu" id="shumot" aria-labelledby="shu-h" tabindex="-1">
-    <h2 id="shu-h">שומות מקרקעין</h2>
-    <p class="tip">מבחר דוגמאות בלבד, על קצה המזלג.</p>
-    <p class="sub">מתוך שומות שנערכו במהלך שנות עבודתו של מיקי הימלפרב, לרבות כשותף במשרד גרינברג אולפינר, לבטוחה בנקאית, לדוחות כספיים ולצרכים נוספים.</p>
-    <h3>משרדים ומסחר</h3>
+    <h2 id="shu-h">שומות מקרקעין לדוגמה</h2>
+    <p class="sub">מבחר דוגמאות של שומות מקרקעין שנערכו על ידי מיקי הימלפרב בשנות עבודתו במשרד גרינברג אולפינר.</p>
+    <h3>שומות לבניינים ולשטחי משרדים ומסחר</h3>
     <ul>
-      <li><b>כ-5,200 מ"ר</b><span>ארבע קומות משרדים בבסר סיטי, פתח תקווה.</span></li>
-      <li><b>כ-4,600 מ"ר</b><span>מסחר ומשרדים בשני בניינים ברחוב המסגר, תל אביב.</span></li>
-      <li><b>כ-4,000 מ"ר</b><span>בניין משרדים שלם ברחוב אנילביץ', תל אביב.</span></li>
-      <li><b>כ-2,700 מ"ר</b><span>שטחי המשרדים במגדלי הצעירים, תל אביב.</span></li>
-      <li><b>כ-1,700 מ"ר</b><span>משרדים בפרויקט UP TOWN, בת ים.</span></li>
-      <li><b>כ-1,200 מ"ר</b><span>שטחי המסחר, וכן משרדים, במגדל הורד, גבעתיים.</span></li>
-      <li><b>בניין שלם</b><span>בית לסין, בניין מסחר ומשרדים, תל אביב.</span></li>
-      <li><b>כ-250 מ"ר</b><span>חנות בכיכר גבעון, תל אביב.</span></li>
+      <li><b>כ-5,200 מ"ר</b><div><strong>בסר סיטי, פתח תקווה</strong><span>ארבע קומות משרדים.</span></div></li>
+      <li><b>כ-4,600 מ"ר</b><div><strong>המסגר 12 והמסגר 18, תל אביב</strong><span>שטחי מסחר ומשרדים בשני בניינים.</span></div></li>
+      <li><b>כ-4,000 מ"ר</b><div><strong>אנילביץ' 52, תל אביב</strong><span>בניין משרדים בן 6 קומות.</span></div></li>
+      <li><b>כ-2,700 מ"ר</b><div><strong>מגדלי הצעירים, תל אביב</strong><span>ארבע קומות משרדים.</span></div></li>
+      <li><b>כ-1,700 מ"ר</b><div><strong>UP TOWN, בת ים</strong><span>שטחי משרדים.</span></div></li>
+      <li><b>כ-1,300 מ"ר</b><div><strong>מגדל הורד, גבעתיים</strong><span>שטחי מסחר ומשרדים במגדל.</span></div></li>
+      <li><b>בניין שלם</b><div><strong>בית לסין, תל אביב</strong><span>בניין מסחר ומשרדים.</span></div></li>
+      <li><b>כ-250 מ"ר</b><div><strong>כיכר גבעון, תל אביב</strong><span>חנות בשני מפלסים.</span></div></li>
     </ul>
-    <h3>לוגיסטיקה, תעשייה ותעסוקה</h3>
+    <h3>שומות למרכזים לוגיסטיים</h3>
     <ul>
-      <li><b>כ-109,000 מ"ר</b><span>בניין משרדים, מעבדות, מרפאות ומסחר, תל השומר.</span></li>
-      <li><b>כ-47,000 מ"ר</b><span>מרכז מסחרי ומגדל משרדים, פתח תקווה.</span></li>
-      <li><b>27 מגה-ואט</b><span>מגרש להקמת חוות שרתים, רמת נגב.</span></li>
-      <li><b>כ-27,300 מ"ר</b><span>מרכז לוגיסטי ומבנה מסחרי, מודיעין.</span></li>
-      <li><b>כ-6,900 מ"ר</b><span>מרכז לוגיסטי, פארק תעשיות כנות.</span></li>
-      <li><b>כ-19 דונם</b><span>מרכז לוגיסטי ובניין תעסוקה, נתניה.</span></li>
-      <li><b>5 קומות</b><span>קרקע לבניין משרדים ומסחר, פארק המדע, נס ציונה.</span></li>
-      <li><b>מרכז מסחרי</b><span>קרקע למרכז המסחרי שופ טיים, פתח תקווה.</span></li>
+      <li><b>כ-19 דונם</b><div><strong>אזור התעשייה ספיר, נתניה</strong><span>מרכז לוגיסטי פעיל, ולצדו מרכז לוגיסטי ובניין תעסוקה בהקמה.</span></div></li>
+      <li><b>כ-6,900 מ"ר</b><div><strong>פארק תעשיות כנות</strong><span>מבנה לוגיסטי בן 2 קומות.</span></div></li>
     </ul>
-    <h3>מלונאות</h3>
+    <h3>שומות לבנייני מגורים ולמבנים לשימור</h3>
     <ul>
-      <li><b>219 סוויטות</b><span>קרקע למלון סוויטות, מרינה הרצליה.</span></li>
-      <li><b>119 חדרי מלון</b><span>קרקע למלון, ל-50 יח"ד ולמסחר, הרברט סמואל, תל אביב.</span></li>
-      <li><b>כ-4.5 דונם</b><span>קרקע למלונאות, למגורים ולמסחר, הטיילת, אשדוד.</span></li>
+      <li><b>46 יח"ד</b><div><strong>אריה בראון, פתח תקווה</strong><span>בניין מגורים בן 13 קומות.</span></div></li>
+      <li><b>37 יח"ד</b><div><strong>אלנבי 103, תל אביב</strong><span>דירות ושטחי מסחר.</span></div></li>
+      <li><b>30 יח"ד</b><div><strong>רשב"י, אשדוד</strong><span>דירות להשכרה ושטחי מסחר.</span></div></li>
+      <li><b>28 יח"ד</b><div><strong>שינקין 19, תל אביב</strong><span>בניין מגורים ומסחר, לאחר שימור ותוספת בנייה.</span></div></li>
+      <li><b>10 יח"ד</b><div><strong>אלנבי 78, תל אביב</strong><span>דירות בבניין לשימור משנות ה-30.</span></div></li>
+      <li><b>כ-1,000 מ"ר</b><div><strong>מועדון התיאטרון, יפו</strong><span>מבנה תיאטרון בשדרות ירושלים.</span></div></li>
     </ul>
-    <h3>בנייני מגורים ומבנים מיוחדים</h3>
+    <h3>שומות קרקע לתעסוקה, למסחר וללוגיסטיקה</h3>
     <ul>
-      <li><b>46 יח"ד</b><span>בניין מגורים שלם, פתח תקווה.</span></li>
-      <li><b>37 יח"ד</b><span>דירות ושטחי מסחר, אלנבי 103, תל אביב.</span></li>
-      <li><b>30 יח"ד</b><span>דירות להשכרה ושטחי מסחר, אשדוד.</span></li>
-      <li><b>28 יח"ד</b><span>בניין לשימור למגורים ולמסחר, שינקין 19, תל אביב.</span></li>
-      <li><b>כ-1,200 מ"ר</b><span>חלקים מבניין לשימור בשטח זה, אלנבי 78, תל אביב.</span></li>
-      <li><b>כ-1,000 מ"ר</b><span>בניין מועדון התיאטרון, יפו.</span></li>
+      <li><b>כ-109,000 מ"ר</b><div><strong>תל השומר, רמת גן</strong><span>מגרש להקמת בניין בן 18 קומות: משרדים, מעבדות, מרפאות ומסחר.</span></div></li>
+      <li><b>כ-47,000 מ"ר</b><div><strong>אבשלום גיסין, פתח תקווה</strong><span>קרקע להקמת מרכז מסחרי ומגדל משרדים בן 25 קומות.</span></div></li>
+      <li><b>כ-27,300 מ"ר</b><div><strong>הפארק הטכנולוגי, מודיעין</strong><span>קרקע להקמת מרכז לוגיסטי ומבנה מסחרי.</span></div></li>
+      <li><b>27 מגה-ואט</b><div><strong>רמת נגב</strong><span>מגרש להקמת חוות שרתים.</span></div></li>
+      <li><b>5 קומות</b><div><strong>פארק המדע, נס ציונה</strong><span>קרקע להקמת בניין משרדים ומסחר.</span></div></li>
+      <li><b>2 קומות מסחר</b><div><strong>שופ טיים, פתח תקווה</strong><span>קרקע להקמת מרכז מסחרי וחניון.</span></div></li>
     </ul>
-    <h3>קרקע למגורים ולשימושים מעורבים</h3>
+    <h3>שומות קרקע למלונאות</h3>
     <ul>
-      <li><b>493 יח"ד</b><span>דרום תל השומר, רמת גן.</span></li>
-      <li><b>198 יח"ד</b><span>סומייל צפון, תל אביב, כולל מגדל של 50 קומות.</span></li>
-      <li><b>כ-18 דונם</b><span>שמונה מגרשים ברובע המיוחד, אשדוד.</span></li>
-      <li><b>כ-9 דונם</b><span>רובע הקריה, אשדוד.</span></li>
-      <li><b>15 קומות</b><span>בניין למסחר, לתעסוקה ולמגורים, הרצליה פיתוח.</span></li>
-      <li><b>45 יח"ד</b><span>רחוב הושע, תל אביב.</span></li>
+      <li><b>219 סוויטות</b><div><strong>המרינה, הרצליה</strong><span>קרקע להקמת מלון סוויטות.</span></div></li>
+      <li><b>119 חדרי מלון</b><div><strong>הרברט סמואל, תל אביב</strong><span>קרקע להקמת בניין למלונאות, ל-50 יח"ד ולמסחר.</span></div></li>
+      <li><b>כ-4.5 דונם</b><div><strong>הטיילת, אשדוד</strong><span>קרקע למלונאות, למגורים ולמסחר.</span></div></li>
+    </ul>
+    <h3>שומות קרקע למגורים ולשימושים מעורבים</h3>
+    <ul>
+      <li><b>493 יח"ד</b><div><strong>דרום תל השומר, רמת גן</strong><span>8 מגרשים למגורים.</span></div></li>
+      <li><b>198 יח"ד</b><div><strong>סומייל צפון, תל אביב</strong><span>קרקע להקמת מגדל מגורים בן 50 קומות ובניין מרקמי.</span></div></li>
+      <li><b>45 יח"ד</b><div><strong>רחוב הושע, תל אביב</strong><span>קרקע להקמת בניין מגורים.</span></div></li>
+      <li><b>כ-18 דונם</b><div><strong>הרובע המיוחד, אשדוד</strong><span>8 מגרשים למגורים.</span></div></li>
+      <li><b>כ-9 דונם</b><div><strong>רובע הקריה, אשדוד</strong><span>קרקע למגורים ולמסחר.</span></div></li>
+      <li><b>15 קומות</b><div><strong>המנופים, הרצליה פיתוח</strong><span>קרקע להקמת בניין למסחר, לתעסוקה ולמגורים.</span></div></li>
     </ul>
   </section>
   <h2 class="cl-h">ניסיון עבודה עם החברות המובילות במשק, לצד יזמי בוטיק</h2>
-  <ul class="clients"><li>בסר</li><li>אפריקה ישראל</li><li>אלקטרה</li><li>אשטרום</li><li>חג'ג'</li><li>שפיר</li><li>מנרב</li><li>גינדי</li><li>לוזון</li><li>קבוצת יצחקי</li><li>אביב מליסרון</li><li>אביסרור משה ובניו</li><li>מצלאוי</li></ul>
+  <ul class="clients"><li>בסר</li><li>אפריקה ישראל</li><li>אלקטרה</li><li>אמריקה ישראל</li><li>אשטרום</li><li>חג'ג'</li><li>שפיר</li><li>מנרב</li><li>גינדי</li><li>לוזון</li><li>קבוצת יצחקי</li><li>אביב מליסרון</li><li>אביסרור משה ובניו</li><li>מצלאוי</li></ul>
 </div></section>
 
 <section data-view="about"><div class="wrap">
@@ -363,7 +365,7 @@ footer{background:var(--hero);color:var(--hero-ink2);font-size:15px;padding-bloc
     <div class="when">מחזור 2: מתחיל ב-12 בינואר 2027, ימי שלישי, 16:00 עד 19:00</div>
     <div class="when">מחזור 3: מתחיל ב-16 במרץ 2027, ימי שלישי, 12:00 עד 15:00</div>
     <p>7 מפגשים, כ-20 שעות לימוד.</p>
-    <a class="btn btn-main" href="https://m-himmelfarb.com">לפרטים והרשמה</a>
+    <a class="btn btn-main" href="https://m-himmelfarb.com" target="_blank" rel="noopener">לפרטים והרשמה</a>
   </div>
   <img src="lecture.jpg" alt="מיקי הימלפרב מעביר הרצאה על דוחות אפס">
 </div></section>
