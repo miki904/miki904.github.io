@@ -402,6 +402,7 @@ section { padding: 80px 40px; }
   transition: background 0.15s;
 }
 .module-header:hover { background: var(--dark3); }
+.module-header:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 .module.open .module-header { background: var(--dark3); border-bottom: 2px solid var(--yellow); }
 .module-num {
   background: var(--yellow);
@@ -852,7 +853,7 @@ section { padding: 80px 40px; }
         <div class="detail-label">כל מפגש</div>
       </div>
       <div class="detail-item">
-        <div class="detail-value">20 שעות</div>
+        <div class="detail-value">כ-20 שעות</div>
         <div class="detail-label">סה״כ</div>
       </div>
     </div>
@@ -971,7 +972,7 @@ section { padding: 80px 40px; }
         <div class="benefit-icon">🎓</div>
         <div class="benefit-text">
           <div class="benefit-title">תעודת השתתפות + הקלטות</div>
-          <p class="benefit-desc">גישה להקלטות למשך 30 יום ותעודת השתתפות רשמית</p>
+          <p class="benefit-desc">גישה להקלטות למשך 30 יום ותעודת השתתפות</p>
         </div>
       </div>
     </div>
@@ -986,7 +987,7 @@ section { padding: 80px 40px; }
     <div class="modules">
 
       <div class="module open">
-        <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-header" role="button" tabindex="0" aria-expanded="true" onclick="toggleModule(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleModule(this)}">
           <div class="module-num">1</div>
           <div class="module-title">יסודות דוח האפס</div>
           <div class="module-chevron">▼</div>
@@ -1004,7 +1005,7 @@ section { padding: 80px 40px; }
       </div>
 
       <div class="module">
-        <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleModule(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleModule(this)}">
           <div class="module-num">2</div>
           <div class="module-title">המצגים: הנכס, הסביבה, המשפט והתכנון</div>
           <div class="module-chevron">▼</div>
@@ -1022,7 +1023,7 @@ section { padding: 80px 40px; }
       </div>
 
       <div class="module">
-        <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleModule(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleModule(this)}">
           <div class="module-num">3</div>
           <div class="module-title">תיאור הפרויקט וניתוח התכנון</div>
           <div class="module-chevron">▼</div>
@@ -1040,7 +1041,7 @@ section { padding: 80px 40px; }
       </div>
 
       <div class="module">
-        <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleModule(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleModule(this)}">
           <div class="module-num">4</div>
           <div class="module-title">תקציב, מימון ותזרים</div>
           <div class="module-chevron">▼</div>
@@ -1058,7 +1059,7 @@ section { padding: 80px 40px; }
       </div>
 
       <div class="module">
-        <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleModule(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleModule(this)}">
           <div class="module-num">5</div>
           <div class="module-title">הכנסות, רווחיות וליווי פיננסי</div>
           <div class="module-chevron">▼</div>
@@ -1078,7 +1079,7 @@ section { padding: 80px 40px; }
       </div>
 
       <div class="module">
-        <div class="module-header" onclick="toggleModule(this)">
+        <div class="module-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleModule(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleModule(this)}">
           <div class="module-num">6</div>
           <div class="module-title">תרגיל מסכם</div>
           <div class="module-chevron">▼</div>
@@ -1115,7 +1116,7 @@ section { padding: 80px 40px; }
         <div class="lecturer-title">שמאי מקרקעין וכלכלן</div>
         <div class="creds-bar">
           <div class="cred">
-            <div class="num">33+</div>
+            <div class="num">33</div>
             <div class="label">שנות ניסיון</div>
           </div>
           <div class="cred">
@@ -1243,14 +1244,14 @@ section { padding: 80px 40px; }
           <div class="contact-item">
             <div class="contact-icon">📞</div>
             <div>
-              <div class="contact-text">052-2447808</div>
+              <div class="contact-text"><a href="tel:+972522447808" style="color:inherit">052-2447808</a></div>
               <div style="font-size:0.82rem;color:var(--fg3)">טלפון</div>
             </div>
           </div>
           <div class="contact-item">
             <div class="contact-icon">✉️</div>
             <div>
-              <div class="contact-text">miki@m-himmelfarb.com</div>
+              <div class="contact-text"><a href="mailto:miki@m-himmelfarb.com" style="color:inherit">miki@m-himmelfarb.com</a></div>
               <div style="font-size:0.82rem;color:var(--fg3)">דואר אלקטרוני</div>
             </div>
           </div>
@@ -1300,6 +1301,7 @@ section { padding: 80px 40px; }
             <label for="education">השכלה / הכשרה מקצועית</label>
             <input type="text" id="education" placeholder="לדוגמה: שמאי מקרקעין, כלכלן...">
           </div>
+          <p style="font-size:0.88rem;color:var(--fg2);line-height:1.6;margin:0 0 14px">הפרטים שיימסרו בטופס יישמרו וישמשו לטיפול בהרשמה לקורס וליצירת קשר בעניינה. מסירת הפרטים תלויה ברצונך, אך בלעדיהם לא ניתן להשלים את ההרשמה. אפשר לבקש לעיין בפרטים, לתקן אותם או למחוק אותם בדוא"ל miki@m-himmelfarb.com.<br><strong>ניתן להירשם גם באמצעות שיחת טלפון למיקי.</strong></p>
           <button type="button" class="form-submit" onclick="submitForm()">שלח טופס הרשמה</button>
         </div>
         <div class="form-success" id="formSuccess">
@@ -1316,7 +1318,7 @@ section { padding: 80px 40px; }
 <script>
 function toggleModule(header) {
   const module = header.parentElement;
-  module.classList.toggle('open');
+  header.setAttribute('aria-expanded', module.classList.toggle('open'));
 }
 
 var REGISTRATION_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxuygXCTKX3anFaRYktDVL8SdLnwgbcZ2TAHDFRc6dzxb01zECBjxHS6jByPcsm4Tj9/exec';
